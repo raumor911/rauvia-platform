@@ -1,0 +1,520 @@
+{
+  "captured_at_utc": "2026-11-30T18:57:27.266Z",
+  "environment": "servidor de producción (dist/server.cjs) en 127.0.0.1:3300, WordPress vivo en solo lectura",
+  "posts": [
+    {
+      "id": 107,
+      "slug": "consultorio-medicos-especialidades-ubicaciones",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 104,
+      "slug": "sitio-web-seo-local-medicos",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 101,
+      "slug": "informacion-pagina-medico-centralizar",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 98,
+      "slug": "contacto-medico-agenda-whatsapp",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 95,
+      "slug": "web-consultor-experiencia-confianza",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 92,
+      "slug": "arquitectura-operativa-pyme",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 89,
+      "slug": "web-especialista-informacion-confianza",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 86,
+      "slug": "sitio-b2b-comunicar-capacidad",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 83,
+      "slug": "prioridades-pyme-que-resolver-primero",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 80,
+      "slug": "medicos-directorios-redes-presencia-propia",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 77,
+      "slug": "explicar-capacidad-tecnica-clientes",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 74,
+      "slug": "dependencia-dueno-orden-operativo",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 110,
+      "slug": "que-es-aethryon-sistema-analisis",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 71,
+      "slug": "empresa-tecnica-b2b-evidencia-proveedor-corporativo",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 68,
+      "slug": "tapacidad-tecnica-que-necesita-entender-comprador-b2b",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 64,
+      "slug": "experiencia-firma-evidencia-comercial",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 61,
+      "slug": "nueva-web-o-claridad-ofe",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 55,
+      "slug": "procesos-o-automatizacion-que-resolver-primero",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 52,
+      "slug": "la-empresa-tiene-procesos-pero-sigue-dependiendo-del-dueno",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 49,
+      "slug": "cotizacion-cliente-no-avanza-que-revisar",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 45,
+      "slug": "que-revisar-antes-implementar-crm",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 42,
+      "slug": "prospectos-no-avanzan-demanda-seguimiento-decision-2",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 34,
+      "slug": "que-es-frente-comercial-no-es-pagina-web",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 31,
+      "slug": "cuando-experiencia-se-comunica-como-catalogo",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 28,
+      "slug": "brecha-capacidad-real-percepcion-mercado",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 39,
+      "slug": "prospectos-no-avanzan-demanda-seguimiento-decision",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 25,
+      "slug": "cuando-whatsapp-carga-con-todo-el-proceso-comercial",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 22,
+      "slug": "por-que-pyme-pierde-oportunidades-clientes-interesados",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 18,
+      "slug": "la-ilusion-del-crecimiento-sin-capacidad",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 15,
+      "slug": "la-diferencia-entre-informacion-y-comprension",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 11,
+      "slug": "que-debe-existir-antes-de-un-crm",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    },
+    {
+      "id": 1,
+      "slug": "cuando-una-empresa-deja-de-avanzar",
+      "http": 200,
+      "blocks": 1,
+      "prompt_has_canonical": true,
+      "head_identical_to_main": true,
+      "body_identical_to_main_without_block": true,
+      "main_blocks": 0
+    }
+  ],
+  "others": [
+    {
+      "path": "/ruta-90/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/nosotros/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/soluciones/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/aethryon/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/recursos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/frente-comercial/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/sitio-web-comercial-para-pymes/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/sitio-web-servicios-especializados/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/casos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/casos/infraestructura-temporal-b2b/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/pagina-comercial-servicios-profesionales/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/pagina-web-gratis-para-medicos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/pagina-web-para-medicos-especialistas/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-local-para-medicos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/pagina-web-para-medicos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/pagina-web-para-consultorio-medico/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/pagina-web-medicos-agenda-whatsapp/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/aviso-de-privacidad/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/contacto-rauvia/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/terminos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/recursos/seo-para-ia/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/corregir-informacion-en-ia/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/catalogos-para-ia/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/cobertura-y-envios/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/proveedores-tecnicos/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/auditoria/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/seo-ai/implementacion/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/trayectoria/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/rauviaweb/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/casos/presencia-posicionamiento-profesional/",
+      "http": 200,
+      "blocks": 0
+    },
+    {
+      "path": "/recursos/slug-inexistente-qa/",
+      "http": 404,
+      "blocks": 0
+    },
+    {
+      "path": "/blog/",
+      "http": 301,
+      "blocks": 0
+    },
+    {
+      "path": "/ruta-inexistente-qa/",
+      "http": 404,
+      "blocks": 0
+    }
+  ],
+  "summary": {
+    "inventory": 32,
+    "rendered_once": 32,
+    "prompt_canonical_ok": 32,
+    "head_identical": 32,
+    "body_identical_without_block": 32,
+    "main_has_no_block": true,
+    "other_paths_checked": 35,
+    "other_paths_with_block": [],
+    "sitemap_urls": 62,
+    "sitemap_post_urls": 30,
+    "sitemap_posts_not_in_inventory": [],
+    "inventory_not_in_sitemap": [
+      "/recursos/consultorio-medicos-especialidades-ubicaciones/",
+      "/recursos/sitio-web-seo-local-medicos/"
+    ]
+  }
+}

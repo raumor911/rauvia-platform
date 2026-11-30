@@ -7,10 +7,12 @@ import FadeInUp from './FadeInUp';
 import RauviaEditorial, {sanitizeTitleHtml} from './RauviaEditorial';
 import {articleSeo} from '../seo/articleSeo';
 import usePageFx from '../hooks/usePageFx';
+import AskYourAI from './AskYourAI';
+import {isAiQuestionEligible} from '../lib/aiQuestion';
 import '../styles/pageFrontier.css';
 import '../styles/recursosFx.css';
 export default function PostArticle({post}: {post: WPPost}) {
- const {authorName, image:featuredMedia}=articleSeo(post);
+ const {authorName, image:featuredMedia, seo}=articleSeo(post);
  const root=useRef<HTMLElement>(null);
  usePageFx(root);
 
@@ -55,10 +57,13 @@ export default function PostArticle({post}: {post: WPPost}) {
                   </div>
                 </FadeInUp>
               )}
-              
+
+              {/* Prueba «Pregunta a tu IA», debajo de la imagen hero: solo posts del inventario base (allowlist por ID). */}
+              {isAiQuestionEligible(post) && <AskYourAI canonicalUrl={seo.canonical} />}
+
               <RauviaEditorial htmlContent={post.content.rendered} articleTitle={post.title.rendered} />
             </div>
-            
+
             {/* CTA AL FINAL */}
             <FadeInUp delay={0.3}>
               <div className="mt-16 max-w-2xl mx-auto bg-white border border-slate-200 rounded-xl p-8 md:p-12 shadow-sm flex flex-col items-center text-center">
