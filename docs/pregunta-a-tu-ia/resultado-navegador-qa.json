@@ -1,19 +1,9 @@
 {
-  "captured_at_utc": "2026-11-30T18:40:26.163Z",
+  "captured_at_utc": "2026-11-30T18:59:34.533Z",
   "browser": "Chrome/156.0.8078.47",
   "checks": {
     "single_block": 1,
-    "initial_prompt_canonical": true,
-    "details_closed_by_default": true,
-    "prompt_updates_with_text": true,
-    "unicode_and_newline_preserved": true,
-    "html_treated_as_text": true,
-    "maxlength": 1000,
-    "storage_keys": [
-      "rv_session_last_activity",
-      "rv_session_id",
-      "rv_visitor_id"
-    ],
+    "no_free_text_controls": true,
     "accessibility_tree": [
       {
         "role": "region",
@@ -25,11 +15,11 @@
       },
       {
         "role": "link",
-        "name": "Copiar la pregunta y abrir ChatGPT , en una pestaña nueva"
+        "name": "Abrir la pregunta en ChatGPT , en una pestaña nueva"
       },
       {
         "role": "link",
-        "name": "Copiar la pregunta y abrir Claude , en una pestaña nueva"
+        "name": "Abrir la pregunta en Claude , en una pestaña nueva"
       },
       {
         "role": "link",
@@ -38,154 +28,128 @@
       {
         "role": "status",
         "name": ""
-      },
-      {
-        "role": "textbox",
-        "name": "Tu situación o pregunta (opcional)"
-      },
-      {
-        "role": "textbox",
-        "name": "Pregunta que se copiará"
       }
     ],
     "tab_order": [
       "chatgpt",
       "claude",
-      "gemini",
-      "summary",
-      "field",
-      "prompt"
+      "gemini"
     ],
     "focus_visible_outline": "solid 3px",
-    "keyboard_enter_opens": {
-      "url": "https://gemini.google.com/app",
-      "status": "Pregunta copiada. Pégala en Gemini y agrega o revisa tu situación antes de enviarla."
-    },
     "contrast": {
       "title": 14.03,
-      "summary": 8.78,
-      "intro": 9.9,
-      "label": 14.85,
-      "privacy": 7.24,
-      "hint": 7.24,
       "status": 14.85,
       "action": 14.68,
       "error": 6.98
     },
-    "block_after_hero": true,
-    "block_before_cta": true,
-    "copy_denied": {
-      "opened": "https://claude.ai/",
-      "status": "No se pudo copiar automáticamente. Selecciona y copia el texto de la pregunta antes de pegarlo.",
-      "detailsOpened": true,
-      "promptFocused": true,
-      "selectedAll": true
+    "block_after_hero_before_cta": true,
+    "storage": [
+      "rv_session_last_activity",
+      "rv_session_id",
+      "rv_visitor_id"
+    ],
+    "copy_denied_gemini": {
+      "opened": "https://gemini.google.com/",
+      "status": "No se pudo copiar automáticamente. Copia la pregunta de abajo y pégala en Gemini.",
+      "manual_textarea_shown": true,
+      "focused": true,
+      "selected_all": true
     },
-    "copy_api_absent": {
-      "opened": "https://claude.ai/",
-      "status": "No se pudo copiar automáticamente. Selecciona y copia el texto de la pregunta antes de pegarlo.",
-      "detailsOpened": true,
-      "promptFocused": true,
-      "selectedAll": true
+    "copy_denied_chatgpt": {
+      "opened": "https://chatgpt.com/",
+      "status": "Abrimos ChatGPT con la pregunta escrita. Completa tu situación y revísala antes de enviarla.",
+      "manual_textarea_shown": false
     },
-    "layout_movil-375": {
+    "layout_375": {
       "scrollWidth": 375,
       "innerWidth": 375,
-      "blockLeft": 16,
-      "blockRight": 359,
-      "actionMinHeight": 48,
-      "actionsWithinBlock": true
+      "minHeight": 48,
+      "inside": true
     },
-    "layout_movil-320": {
+    "layout_320": {
       "scrollWidth": 320,
       "innerWidth": 320,
-      "blockLeft": 16,
-      "blockRight": 304,
-      "actionMinHeight": 48,
-      "actionsWithinBlock": true
+      "minHeight": 48,
+      "inside": true
     },
-    "layout_zoom-200-640": {
+    "layout_640_zoom200": {
       "scrollWidth": 640,
       "innerWidth": 640,
-      "blockLeft": 20,
-      "blockRight": 620,
-      "actionMinHeight": 48,
-      "actionsWithinBlock": true
+      "minHeight": 48,
+      "inside": true
     },
-    "reduced_motion_transition": "0s",
+    "reduced_motion": "0s",
     "no_js": {
       "blocks": 1,
-      "h1": 1,
-      "editorialParagraphs": 34,
-      "promptStartsWithBase": true,
       "links": [
         {
-          "href": "https://chatgpt.com/",
+          "id": "chatgpt",
+          "path": "https://chatgpt.com/",
+          "has_q": true,
           "target": "_blank",
           "rel": "noopener noreferrer"
         },
         {
-          "href": "https://claude.ai/",
+          "id": "claude",
+          "path": "https://claude.ai/new",
+          "has_q": true,
           "target": "_blank",
           "rel": "noopener noreferrer"
         },
         {
-          "href": "https://gemini.google.com/",
+          "id": "gemini",
+          "path": "https://gemini.google.com/",
+          "has_q": false,
           "target": "_blank",
           "rel": "noopener noreferrer"
         }
       ]
     }
   },
+  "assistants": [
+    {
+      "id": "chatgpt",
+      "opened": "https://chatgpt.com/",
+      "q_equals_prompt": true,
+      "has_q": true,
+      "openerIsNull": true,
+      "clipboard_equals_prompt": true,
+      "status": "Abrimos ChatGPT con la pregunta escrita. Completa tu situación y revísala antes de enviarla.",
+      "status_visible": true,
+      "manual_textarea_shown": false
+    },
+    {
+      "id": "claude",
+      "opened": "https://claude.ai/new",
+      "q_equals_prompt": true,
+      "has_q": true,
+      "openerIsNull": true,
+      "clipboard_equals_prompt": true,
+      "status": "Abrimos Claude con la pregunta escrita. Completa tu situación y revísala antes de enviarla.",
+      "status_visible": true,
+      "manual_textarea_shown": false
+    },
+    {
+      "id": "gemini",
+      "opened": "https://gemini.google.com/",
+      "q_equals_prompt": false,
+      "has_q": false,
+      "openerIsNull": true,
+      "clipboard_equals_prompt": true,
+      "status": "Pregunta copiada. Pégala en Gemini con Ctrl+V (⌘+V en Mac), completa tu situación y revísala antes de enviarla.",
+      "status_visible": false,
+      "manual_textarea_shown": false
+    }
+  ],
   "requests": {
     "total": 183,
     "blocked_analytics": [
       "www.googletagmanager.com",
       "www.clarity.ms"
-    ],
-    "containing_marker": []
+    ]
   },
-  "console": {
-    "total": 28,
-    "errors": 28,
-    "note": "Errores: analítica bloqueada a propósito (net::ERR_FAILED) y /api/events sin base de datos local (tracker page_view preexistente; DB_HOST=db.invalid). Ninguno contiene texto del visitante."
-  },
-  "storage_with_marker": [],
-  "notes": [],
-  "assistants": [
-    {
-      "id": "chatgpt",
-      "expectedHref": "https://chatgpt.com/",
-      "initialUrl": "https://chatgpt.com/",
-      "finalUrl": "https://chatgpt.com/",
-      "title": "Un momento…",
-      "openerIsNull": true,
-      "initialUrlMatches": true,
-      "clipboardEqualsPrompt": true,
-      "status": "Pregunta copiada. Pégala en ChatGPT y agrega o revisa tu situación antes de enviarla."
-    },
-    {
-      "id": "gemini",
-      "expectedHref": "https://gemini.google.com/",
-      "initialUrl": "https://gemini.google.com/app",
-      "finalUrl": "https://gemini.google.com/app",
-      "title": "Google Gemini",
-      "openerIsNull": true,
-      "initialUrlMatches": false,
-      "clipboardEqualsPrompt": true,
-      "status": "Pregunta copiada. Pégala en Gemini y agrega o revisa tu situación antes de enviarla."
-    },
-    {
-      "id": "claude",
-      "expectedHref": "https://claude.ai/",
-      "initialUrl": "https://claude.ai/",
-      "finalUrl": "https://claude.ai/",
-      "title": "Un momento…",
-      "openerIsNull": true,
-      "initialUrlMatches": true,
-      "clipboardEqualsPrompt": true,
-      "status": "Pregunta copiada. Pégala en Claude y agrega o revisa tu situación antes de enviarla."
-    }
-  ],
-  "console_with_marker": []
+  "console_errors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ]
 }

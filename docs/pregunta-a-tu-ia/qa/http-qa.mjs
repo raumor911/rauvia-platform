@@ -13,7 +13,9 @@ const res = {captured_at_utc: new Date().toISOString(), environment: 'servidor d
 for (const p of inv.posts) {
   const path = `/recursos/${p.slug}/`;
   const [a, b] = await Promise.all([B, M].map(o => fetch(o + path).then(async r => ({s: r.status, h: await r.text()}))));
-  const prompt = (a.h.match(/class="rv-ai-question__prompt"[^>]*>([\s\S]*?)<\/textarea>/) || [])[1] || '';
+  // La pregunta viaja en el enlace de ChatGPT (?q=).
+  const href = ((a.h.match(/<a [^>]*data-assistant="chatgpt"[^>]*>/) || [''])[0].match(/href="([^"]+)"/) || [])[1] || '';
+  const prompt = href ? new URL(href.replace(/&amp;/g, '&')).searchParams.get('q') || '' : '';
   const row = {id: p.id, slug: p.slug, http: a.s, blocks: count(a.h), prompt_has_canonical: prompt.includes(`Lee esta entrada de RAUVIA: ${p.canonical}`),
     head_identical_to_main: norm(head(a.h)) === norm(head(b.h)), body_identical_to_main_without_block: norm(stripBlock(a.h)) === norm(b.h), main_blocks: count(b.h)};
   if (!row.body_identical_to_main_without_block) {

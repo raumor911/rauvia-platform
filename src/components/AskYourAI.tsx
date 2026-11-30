@@ -1,45 +1,43 @@
-import React, {useId, useRef, useState} from 'react';
-import {AI_ASSISTANTS, AI_QUESTION_MAX_LENGTH, buildAiQuestionPrompt} from '../lib/aiQuestion';
+import React, {useEffect, useId, useRef, useState} from 'react';
+import {AI_ASSISTANTS, assistantHref, buildAiQuestionPrompt, type AiAssistant} from '../lib/aiQuestion';
 import {AssistantIcons} from './AssistantIcons';
 import './AskYourAI.css';
 
-type CopyStatus = {kind: 'idle'} | {kind: 'ok' | 'error'; assistant: string};
+type CopyStatus = {kind: 'idle'} | {kind: 'ok' | 'error'; assistant: AiAssistant};
 
-// Bloque «Pregunta a tu IA», compacto, debajo de la imagen hero del post. Sin JavaScript, los enlaces
-// abren cada asistente y el desplegable muestra el prompt base. No envía nada a red ni a analítica;
-// data-clarity-mask evita que la grabación de sesión capture el texto.
+// Bloque «Pregunta a tu IA», debajo de la imagen hero del post. ChatGPT y Claude reciben la pregunta
+// escrita en el enlace (?q=); además se copia al portapapeles como respaldo. Gemini: copiar y pegar.
+// Sin JavaScript, los enlaces siguen funcionando. No envía nada a red ni a analítica.
 export default function AskYourAI({canonicalUrl}: {canonicalUrl: string}) {
   const id = useId();
-  const [situation, setSituation] = useState('');
   const [status, setStatus] = useState<CopyStatus>({kind: 'idle'});
-  const detailsRef = useRef<HTMLDetailsElement>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const attempt = useRef(0);
-  const prompt = buildAiQuestionPrompt(canonicalUrl, situation);
+  const prompt = buildAiQuestionPrompt(canonicalUrl);
+
+  // Si la copia falla, la pregunta aparece seleccionada para copiarla a mano.
+  useEffect(() => { if (status.kind === 'error') promptRef.current?.select(); }, [status]);
 
   // Se llama dentro del gesto del usuario; el enlace navega sin esperar a la promesa.
-  function copyFor(assistant: string) {
+  function copyFor(assistant: AiAssistant) {
     const current = ++attempt.current;
-    const fail = () => {
-      if (current !== attempt.current) return;
-      setStatus({kind: 'error', assistant});
-      if (detailsRef.current) detailsRef.current.open = true;
-      promptRef.current?.select();
-    };
+    const done = (kind: 'ok' | 'error') => () => { if (current === attempt.current) setStatus({kind, assistant}); };
     try {
-      if (!window.isSecureContext || !navigator.clipboard?.writeText) { fail(); return; }
-      navigator.clipboard.writeText(prompt).then(
-        () => { if (current === attempt.current) setStatus({kind: 'ok', assistant}); },
-        fail,
-      );
-    } catch { fail(); }
+      if (!window.isSecureContext || !navigator.clipboard?.writeText) { done('error')(); return; }
+      navigator.clipboard.writeText(prompt).then(done('ok'), done('error'));
+    } catch { done('error')(); }
   }
 
-  const message = status.kind === 'ok'
-    ? `Pregunta copiada. Pégala en ${status.assistant} y agrega o revisa tu situación antes de enviarla.`
-    : status.kind === 'error'
-      ? 'No se pudo copiar automáticamente. Selecciona y copia el texto de la pregunta antes de pegarlo.'
-      : '';
+  let message = '';
+  if (status.kind !== 'idle') {
+    const {name, prefill} = status.assistant;
+    if (prefill) message = `Abrimos ${name} con la pregunta escrita. Completa tu situación y revísala antes de enviarla.`;
+    else if (status.kind === 'ok') message = `Pregunta copiada. Pégala en ${name} con Ctrl+V (⌘+V en Mac), completa tu situación y revísala antes de enviarla.`;
+    else message = `No se pudo copiar automáticamente. Copia la pregunta de abajo y pégala en ${name}.`;
+  }
+  const showManual = status.kind === 'error' && !status.assistant.prefill;
+  // La confirmación de copia de Gemini no se muestra en pantalla (decisión de Raúl); solo la anuncia el lector de pantalla.
+  const statusOnlyForScreenReaders = status.kind === 'ok' && !status.assistant.prefill;
 
   return (
     <section className="rv-ai-question" aria-labelledby={`${id}-title`} data-rv-ai-question="" data-clarity-mask="true">
@@ -52,14 +50,14 @@ export default function AskYourAI({canonicalUrl}: {canonicalUrl: string}) {
             <li key={assistant.id}>
               <a
                 className="rv-ai-question__action"
-                href={assistant.href}
+                href={assistantHref(assistant, prompt)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-assistant={assistant.id}
-                onClick={() => copyFor(assistant.name)}
+                onClick={() => copyFor(assistant)}
               >
                 <Icon className="rv-ai-question__icon" />
-                <span className="rv-ai-question__sr">Copiar la pregunta y abrir </span>
+                <span className="rv-ai-question__sr">{assistant.prefill ? 'Abrir la pregunta en ' : 'Copiar la pregunta y abrir '}</span>
                 {assistant.name}
                 <span className="rv-ai-question__sr">, en una pestaña nueva</span>
               </a>
@@ -67,41 +65,13 @@ export default function AskYourAI({canonicalUrl}: {canonicalUrl: string}) {
           );
         })}
       </ul>
-      <p className="rv-ai-question__status" role="status" aria-live="polite" data-status={status.kind}>{message}</p>
-
-      <details ref={detailsRef} className="rv-ai-question__details">
-        <summary className="rv-ai-question__summary">Ver o editar la pregunta que se copiará</summary>
-        <div className="rv-ai-question__panel">
-          <p className="rv-ai-question__intro">
-            Copia una pregunta basada en esta entrada y llévala al asistente que prefieras. Revisa la respuesta y contrástala con otras fuentes.
-          </p>
-          <label htmlFor={`${id}-situation`} className="rv-ai-question__label">Tu situación o pregunta (opcional)</label>
-          <p id={`${id}-privacy`} className="rv-ai-question__privacy">
-            No incluyas datos personales, confidenciales ni información de clientes. Al pegar el texto en un asistente, se aplican las condiciones y políticas de ese servicio.
-          </p>
-          <textarea
-            id={`${id}-situation`}
-            className="rv-ai-question__field"
-            rows={3}
-            maxLength={AI_QUESTION_MAX_LENGTH}
-            autoComplete="off"
-            aria-describedby={`${id}-privacy`}
-            value={situation}
-            onChange={event => { setSituation(event.target.value); setStatus({kind: 'idle'}); }}
-          />
-          <label htmlFor={`${id}-prompt`} className="rv-ai-question__label">Pregunta que se copiará</label>
-          <textarea
-            id={`${id}-prompt`}
-            ref={promptRef}
-            className="rv-ai-question__prompt"
-            rows={9}
-            readOnly
-            value={prompt}
-            aria-describedby={`${id}-manual`}
-          />
-          <p id={`${id}-manual`} className="rv-ai-question__hint">Puedes seleccionar y copiar este texto manualmente.</p>
-        </div>
-      </details>
+      <p className={`rv-ai-question__status${statusOnlyForScreenReaders ? ' rv-ai-question__sr' : ''}`} role="status" aria-live="polite" data-status={status.kind}>{message}</p>
+      {showManual && (
+        <>
+          <label htmlFor={`${id}-prompt`} className="rv-ai-question__sr">Pregunta para copiar</label>
+          <textarea id={`${id}-prompt`} ref={promptRef} className="rv-ai-question__prompt" rows={8} readOnly value={prompt} />
+        </>
+      )}
     </section>
   );
 }

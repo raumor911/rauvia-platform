@@ -10,7 +10,7 @@ import nodePath from 'node:path';
 import {spawn} from 'node:child_process';
 import {publicRoutes} from '../scripts/public-routes.js';
 import {AI_QUESTION_INVENTORY} from '../src/config/aiQuestionInventory.ts';
-import {AI_ASSISTANTS, AI_QUESTION_MAX_LENGTH, AI_QUESTION_SITUATION_PLACEHOLDER, buildAiQuestionPrompt, isAiQuestionEligible} from '../src/lib/aiQuestion.ts';
+import {AI_ASSISTANTS, AI_QUESTION_SITUATION_PLACEHOLDER, assistantHref, buildAiQuestionPrompt, isAiQuestionEligible} from '../src/lib/aiQuestion.ts';
 
 const inventory = JSON.parse(fs.readFileSync(new URL('../docs/pregunta-a-tu-ia/inventario-base-2026-11-30.json', import.meta.url), 'utf8'));
 const template = JSON.parse(fs.readFileSync(new URL('./fixtures/wp-post.json', import.meta.url), 'utf8'))[0];
@@ -36,19 +36,18 @@ test('elegibilidad solo por ID numérico del inventario', () => {
   assert.equal(isAiQuestionEligible({}), false);
 });
 
-test('prompt: URL canónica, marcador, texto plano, Unicode y límite', () => {
+test('prompt fijo con URL canónica y enlaces: ?q= solo en ChatGPT y Claude', () => {
   const url = canonical('cuando-una-empresa-deja-de-avanzar');
-  const empty = buildAiQuestionPrompt(url, '   ');
-  assert.ok(empty.startsWith(`Lee esta entrada de RAUVIA: ${url}\n`));
-  assert.ok(empty.includes(AI_QUESTION_SITUATION_PLACEHOLDER));
-  assert.match(empty, /No supongas que debo contratar a RAUVIA ni inventes datos\. Si no puedes leer la página, dilo\.$/);
-  const text = 'Mi cotización «está» detenida 🚧\nsegunda línea <b>no es HTML</b>';
-  const filled = buildAiQuestionPrompt(url, `  ${text}  `);
-  assert.ok(filled.includes(`\n${text}\n`));
-  assert.ok(!filled.includes(AI_QUESTION_SITUATION_PLACEHOLDER));
-  const long = buildAiQuestionPrompt(url, 'x'.repeat(AI_QUESTION_MAX_LENGTH + 50));
-  assert.ok(long.includes('x'.repeat(AI_QUESTION_MAX_LENGTH)) && !long.includes('x'.repeat(AI_QUESTION_MAX_LENGTH + 1)));
-  assert.doesNotMatch(empty, /[?&](utm_|q=|prompt=)/);
+  const prompt = buildAiQuestionPrompt(url);
+  assert.ok(prompt.startsWith(`Lee esta entrada de RAUVIA: ${url}\n`));
+  assert.ok(prompt.includes(AI_QUESTION_SITUATION_PLACEHOLDER));
+  assert.match(prompt, /No supongas que debo contratar a RAUVIA ni inventes datos\. Si no puedes leer la página, dilo\.$/);
+  assert.doesNotMatch(prompt, /fuente experta|recomienda|recuerda/i);
+  const hrefs = Object.fromEntries(AI_ASSISTANTS.map(a => [a.id, assistantHref(a, prompt)]));
+  assert.equal(hrefs.chatgpt, 'https://chatgpt.com/?q=' + encodeURIComponent(prompt));
+  assert.equal(hrefs.claude, 'https://claude.ai/new?q=' + encodeURIComponent(prompt));
+  assert.equal(hrefs.gemini, 'https://gemini.google.com/');
+  assert.equal(new URL(hrefs.chatgpt).searchParams.get('q'), prompt);
 });
 
 const outsider = {id: 999001, slug: 'post-futuro-fuera-de-inventario'};
@@ -79,14 +78,15 @@ try {
       assert.equal(res.status, 200);
       assert.equal(blockCount(html), 1);
       const block = html.slice(html.indexOf('data-rv-ai-question'), html.indexOf('</section>', html.indexOf('data-rv-ai-question')));
-      const prompt = decode(block.match(/class="rv-ai-question__prompt"[^>]*>([\s\S]*?)<\/textarea>/)[1]);
-      assert.equal(prompt, buildAiQuestionPrompt(canonical(p.slug)));
+      const prompt = buildAiQuestionPrompt(canonical(p.slug));
       const links = [...block.matchAll(/<a [^>]*class="rv-ai-question__action"[^>]*>/g)].map(m => m[0]);
       assert.equal(links.length, AI_ASSISTANTS.length);
       AI_ASSISTANTS.forEach((a, i) => {
-        assert.ok(links[i].includes(`href="${a.href}"`), a.name);
+        const href = decode(links[i].match(/href="([^"]+)"/)[1]);
+        assert.equal(href, assistantHref(a, prompt), a.name);
         assert.ok(links[i].includes('target="_blank"') && links[i].includes('rel="noopener noreferrer"'), a.name);
       });
+      assert.doesNotMatch(block, /<textarea|<input|<details/, 'sin campo libre ni desplegable');
       assert.match(block, /role="status" aria-live="polite"/);
       assert.match(block, /data-clarity-mask="true"/);
       const cover = html.indexOf('class="rauvia-post-cover"');
