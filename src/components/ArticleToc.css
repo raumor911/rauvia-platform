@@ -1,0 +1,43 @@
+/* Índice del artículo: prefijo rv-toc; no toca el estilo editorial compartido. */
+.rv-post-layout { display:block; }
+.rv-post-layout__body { min-width:0; }
+
+/* El margen de las anclas bajo el header fijo está en src/index.css: así aplica también sin JavaScript. */
+@media (prefers-reduced-motion:no-preference) { html:has(.rv-toc) { scroll-behavior:smooth; } }
+
+.rv-toc { box-sizing:border-box; max-width:860px; margin:0 auto 32px; color:#0a2540; font-size:15px; line-height:1.45; }
+.rv-toc *, .rv-toc *::before, .rv-toc *::after { box-sizing:border-box; }
+.rv-toc__details { border:1px solid #cbd5e1; border-radius:10px; background:#fff; }
+.rv-toc__summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:12px 16px; cursor:pointer; list-style:none; font-weight:700; }
+.rv-toc__summary::-webkit-details-marker { display:none; }
+.rv-toc__summary::after { content:''; flex:none; width:9px; height:9px; margin-left:4px; border-right:2px solid #1E4A74; border-bottom:2px solid #1E4A74; transform:rotate(45deg) translateY(-2px); transition:transform .15s ease; }
+.rv-toc__details[open] > .rv-toc__summary::after { transform:rotate(-135deg) translateY(-2px); }
+.rv-toc__title { font-size:1rem; }
+.rv-toc__count { margin-left:auto; font-size:.85rem; font-weight:500; color:#475569; }
+.rv-toc__summary:focus-visible, .rv-toc__link:focus-visible { outline:3px solid #1E4A74; outline-offset:2px; border-radius:4px; }
+.rv-toc__list { margin:0; padding:4px 16px 14px; list-style:none; border-top:1px solid #e2e8f0; }
+.rv-toc__item { margin:0; padding:0; }
+.rv-toc__item::before { content:none; }
+.rv-toc__link { display:block; min-height:44px; padding:11px 0 11px 12px; border-left:3px solid transparent; color:#334155; text-decoration:none; overflow-wrap:anywhere; }
+.rv-toc__item--h3 .rv-toc__link { padding-left:26px; font-size:.9rem; color:#475569; }
+.rv-toc__link:hover { color:#0a2540; text-decoration:underline; text-underline-offset:3px; }
+/* Sección activa: borde, color y peso (no solo color). */
+.rv-toc__link[aria-current="location"] { border-left-color:#E6A300; color:#0a2540; font-weight:700; }
+
+/* Columna derecha: solo en posts sin columna lateral propia y desde 1280 px (breakpoint xl existente). */
+@media (min-width:1280px) {
+  .rv-post-layout--side { display:grid; grid-template-columns:minmax(0,1fr) 232px; grid-template-areas:"lead toc" "body toc"; column-gap:40px; align-items:start; }
+  .rv-post-layout--side > .rv-post-layout__lead { grid-area:lead; min-width:0; }
+  .rv-post-layout--side > .rv-post-layout__body { grid-area:body; }
+  .rv-post-layout--side > .rv-toc { grid-area:toc; align-self:stretch; margin:0; max-width:none; }
+  .rv-toc--side .rv-toc__inner { position:sticky; top:104px; max-height:calc(100vh - 128px); overflow-y:auto; overscroll-behavior:contain; }
+  .rv-toc--side .rv-toc__details { border:0; background:transparent; }
+  .rv-toc--side .rv-toc__summary { min-height:0; padding:0 0 10px; cursor:default; }
+  .rv-toc--side .rv-toc__summary::after { display:none; }
+  .rv-toc--side .rv-toc__title { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:#475569; }
+  .rv-toc--side .rv-toc__count { display:none; }
+  .rv-toc--side .rv-toc__list { padding:0; border-top:0; border-left:1px solid #e2e8f0; }
+  .rv-toc--side .rv-toc__link { min-height:0; padding:6px 0 6px 14px; margin-left:-2px; font-size:.9rem; }
+  .rv-toc--side .rv-toc__item--h3 .rv-toc__link { padding-left:28px; font-size:.85rem; }
+}
+@media (prefers-reduced-motion:reduce) { .rv-toc__summary::after { transition:none; } }

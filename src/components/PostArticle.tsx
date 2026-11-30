@@ -1,4 +1,4 @@
-import React, {useRef} from 'react';
+import React, {useMemo, useRef} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowLeft} from 'lucide-react';
 import type {WPPost} from '../lib/wp';
@@ -9,12 +9,17 @@ import {articleSeo} from '../seo/articleSeo';
 import usePageFx from '../hooks/usePageFx';
 import AskYourAI from './AskYourAI';
 import {isAiQuestionEligible} from '../lib/aiQuestion';
+import ArticleToc from './ArticleToc';
+import {buildEditorialToc} from '../lib/editorialToc';
+import {normalizeEditorialHtml} from '../lib/editorial';
 import '../styles/pageFrontier.css';
 import '../styles/recursosFx.css';
 export default function PostArticle({post}: {post: WPPost}) {
  const {authorName, image:featuredMedia, seo}=articleSeo(post);
  const root=useRef<HTMLElement>(null);
  usePageFx(root);
+ // HTML editorial con anclas y su índice, calculados igual en SSR y en el navegador.
+ const editorial=useMemo(()=>buildEditorialToc(normalizeEditorialHtml(post.content.rendered, post.title.rendered)),[post.content.rendered, post.title.rendered]);
 
   return (
     <>
@@ -58,10 +63,17 @@ export default function PostArticle({post}: {post: WPPost}) {
                 </FadeInUp>
               )}
 
-              {/* Prueba «Pregunta a tu IA», debajo de la imagen hero: solo posts del inventario base (allowlist por ID). */}
-              {isAiQuestionEligible(post) && <AskYourAI canonicalUrl={seo.canonical} />}
-
-              <RauviaEditorial htmlContent={post.content.rendered} articleTitle={post.title.rendered} />
+              {/* Índice a la derecha (modo lateral, ≥1280 px) o plegable arriba del artículo. */}
+              <div className={`rv-post-layout${editorial.mode === 'side' ? ' rv-post-layout--side' : ''}`}>
+                <div className="rv-post-layout__lead">
+                  {/* Prueba «Pregunta a tu IA», debajo de la imagen hero: solo posts del inventario base (allowlist por ID). */}
+                  {isAiQuestionEligible(post) && <AskYourAI canonicalUrl={seo.canonical} />}
+                </div>
+                {editorial.mode !== 'none' && <ArticleToc items={editorial.items} mode={editorial.mode} />}
+                <div className="rv-post-layout__body">
+                  <RauviaEditorial htmlContent={post.content.rendered} articleTitle={post.title.rendered} preparedHtml={editorial.html} />
+                </div>
+              </div>
             </div>
 
             {/* CTA AL FINAL */}

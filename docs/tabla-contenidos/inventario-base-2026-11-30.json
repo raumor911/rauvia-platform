@@ -1,0 +1,298 @@
+{
+  "captured_at_utc": "2026-11-30T19:16:24.471Z",
+  "source": "https://blog.rauvia.com.mx/wp-json/wp/v2/posts?per_page=100&status=publish&_fields=id,slug,status,type,date,modified",
+  "wp_total_header": 32,
+  "wp_public_pages_total": 0,
+  "count": 32,
+  "base_commit": "40655fa8400233372d2b2f5baa8d7265453179cb",
+  "posts": [
+    {
+      "id": 107,
+      "slug": "consultorio-medicos-especialidades-ubicaciones",
+      "canonical": "https://rauvia.com.mx/recursos/consultorio-medicos-especialidades-ubicaciones/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-27T11:37:00",
+      "modified": "2026-10-08T23:43:11"
+    },
+    {
+      "id": 104,
+      "slug": "sitio-web-seo-local-medicos",
+      "canonical": "https://rauvia.com.mx/recursos/sitio-web-seo-local-medicos/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-25T11:32:00",
+      "modified": "2026-10-08T23:36:31"
+    },
+    {
+      "id": 101,
+      "slug": "informacion-pagina-medico-centralizar",
+      "canonical": "https://rauvia.com.mx/recursos/informacion-pagina-medico-centralizar/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-23T11:26:00",
+      "modified": "2026-11-27T18:03:17"
+    },
+    {
+      "id": 98,
+      "slug": "contacto-medico-agenda-whatsapp",
+      "canonical": "https://rauvia.com.mx/recursos/contacto-medico-agenda-whatsapp/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-20T23:15:50",
+      "modified": "2026-11-27T18:03:38"
+    },
+    {
+      "id": 95,
+      "slug": "web-consultor-experiencia-confianza",
+      "canonical": "https://rauvia.com.mx/recursos/web-consultor-experiencia-confianza/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-18T11:13:00",
+      "modified": "2026-10-08T23:15:42"
+    },
+    {
+      "id": 92,
+      "slug": "arquitectura-operativa-pyme",
+      "canonical": "https://rauvia.com.mx/recursos/arquitectura-operativa-pyme/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-16T11:08:00",
+      "modified": "2026-10-08T23:11:29"
+    },
+    {
+      "id": 89,
+      "slug": "web-especialista-informacion-confianza",
+      "canonical": "https://rauvia.com.mx/recursos/web-especialista-informacion-confianza/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-13T23:06:16",
+      "modified": "2026-10-08T23:08:34"
+    },
+    {
+      "id": 86,
+      "slug": "sitio-b2b-comunicar-capacidad",
+      "canonical": "https://rauvia.com.mx/recursos/sitio-b2b-comunicar-capacidad/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-11T11:03:00",
+      "modified": "2026-11-27T18:04:01"
+    },
+    {
+      "id": 83,
+      "slug": "prioridades-pyme-que-resolver-primero",
+      "canonical": "https://rauvia.com.mx/recursos/prioridades-pyme-que-resolver-primero/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-09T11:01:00",
+      "modified": "2026-11-27T18:04:16"
+    },
+    {
+      "id": 80,
+      "slug": "medicos-directorios-redes-presencia-propia",
+      "canonical": "https://rauvia.com.mx/recursos/medicos-directorios-redes-presencia-propia/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-06T10:45:00",
+      "modified": "2026-10-08T22:48:35"
+    },
+    {
+      "id": 77,
+      "slug": "explicar-capacidad-tecnica-clientes",
+      "canonical": "https://rauvia.com.mx/recursos/explicar-capacidad-tecnica-clientes/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-04T10:43:00",
+      "modified": "2026-11-27T18:04:32"
+    },
+    {
+      "id": 74,
+      "slug": "dependencia-dueno-orden-operativo",
+      "canonical": "https://rauvia.com.mx/recursos/dependencia-dueno-orden-operativo/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-11-02T10:39:00",
+      "modified": "2026-11-27T18:03:00"
+    },
+    {
+      "id": 110,
+      "slug": "que-es-aethryon-sistema-analisis",
+      "canonical": "https://rauvia.com.mx/recursos/que-es-aethryon-sistema-analisis/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-30T11:43:00",
+      "modified": "2026-11-27T18:04:47"
+    },
+    {
+      "id": 71,
+      "slug": "empresa-tecnica-b2b-evidencia-proveedor-corporativo",
+      "canonical": "https://rauvia.com.mx/recursos/empresa-tecnica-b2b-evidencia-proveedor-corporativo/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-28T10:22:00",
+      "modified": "2026-10-08T22:24:41"
+    },
+    {
+      "id": 68,
+      "slug": "tapacidad-tecnica-que-necesita-entender-comprador-b2b",
+      "canonical": "https://rauvia.com.mx/recursos/tapacidad-tecnica-que-necesita-entender-comprador-b2b/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-26T22:18:14",
+      "modified": "2026-10-08T22:20:53"
+    },
+    {
+      "id": 64,
+      "slug": "experiencia-firma-evidencia-comercial",
+      "canonical": "https://rauvia.com.mx/recursos/experiencia-firma-evidencia-comercial/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-23T10:14:00",
+      "modified": "2026-10-08T22:21:11"
+    },
+    {
+      "id": 61,
+      "slug": "nueva-web-o-claridad-ofe",
+      "canonical": "https://rauvia.com.mx/recursos/nueva-web-o-claridad-ofe/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-21T09:59:00",
+      "modified": "2026-11-27T18:05:10"
+    },
+    {
+      "id": 55,
+      "slug": "procesos-o-automatizacion-que-resolver-primero",
+      "canonical": "https://rauvia.com.mx/recursos/procesos-o-automatizacion-que-resolver-primero/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-14T07:21:00",
+      "modified": "2026-09-13T19:25:50"
+    },
+    {
+      "id": 52,
+      "slug": "la-empresa-tiene-procesos-pero-sigue-dependiendo-del-dueno",
+      "canonical": "https://rauvia.com.mx/recursos/la-empresa-tiene-procesos-pero-sigue-dependiendo-del-dueno/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-12T07:01:00",
+      "modified": "2026-09-13T19:21:17"
+    },
+    {
+      "id": 49,
+      "slug": "cotizacion-cliente-no-avanza-que-revisar",
+      "canonical": "https://rauvia.com.mx/recursos/cotizacion-cliente-no-avanza-que-revisar/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-07T00:20:53",
+      "modified": "2026-09-13T18:54:42"
+    },
+    {
+      "id": 45,
+      "slug": "que-revisar-antes-implementar-crm",
+      "canonical": "https://rauvia.com.mx/recursos/que-revisar-antes-implementar-crm/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-05T00:15:35",
+      "modified": "2026-09-13T00:18:50"
+    },
+    {
+      "id": 42,
+      "slug": "prospectos-no-avanzan-demanda-seguimiento-decision-2",
+      "canonical": "https://rauvia.com.mx/recursos/prospectos-no-avanzan-demanda-seguimiento-decision-2/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-10-02T12:58:00",
+      "modified": "2026-09-13T18:56:32"
+    },
+    {
+      "id": 34,
+      "slug": "que-es-frente-comercial-no-es-pagina-web",
+      "canonical": "https://rauvia.com.mx/recursos/que-es-frente-comercial-no-es-pagina-web/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-09-30T14:41:00",
+      "modified": "2026-09-11T23:54:55"
+    },
+    {
+      "id": 31,
+      "slug": "cuando-experiencia-se-comunica-como-catalogo",
+      "canonical": "https://rauvia.com.mx/recursos/cuando-experiencia-se-comunica-como-catalogo/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-09-23T14:31:00",
+      "modified": "2026-09-02T05:41:25"
+    },
+    {
+      "id": 28,
+      "slug": "brecha-capacidad-real-percepcion-mercado",
+      "canonical": "https://rauvia.com.mx/recursos/brecha-capacidad-real-percepcion-mercado/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-09-16T14:26:00",
+      "modified": "2026-09-02T05:30:55"
+    },
+    {
+      "id": 39,
+      "slug": "prospectos-no-avanzan-demanda-seguimiento-decision",
+      "canonical": "https://rauvia.com.mx/recursos/prospectos-no-avanzan-demanda-seguimiento-decision/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-09-13T19:31:08",
+      "modified": "2026-09-13T19:31:46"
+    },
+    {
+      "id": 25,
+      "slug": "cuando-whatsapp-carga-con-todo-el-proceso-comercial",
+      "canonical": "https://rauvia.com.mx/recursos/cuando-whatsapp-carga-con-todo-el-proceso-comercial/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-09-09T14:12:00",
+      "modified": "2026-09-02T05:22:59"
+    },
+    {
+      "id": 22,
+      "slug": "por-que-pyme-pierde-oportunidades-clientes-interesados",
+      "canonical": "https://rauvia.com.mx/recursos/por-que-pyme-pierde-oportunidades-clientes-interesados/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-09-02T14:53:00",
+      "modified": "2026-09-02T05:11:02"
+    },
+    {
+      "id": 18,
+      "slug": "la-ilusion-del-crecimiento-sin-capacidad",
+      "canonical": "https://rauvia.com.mx/recursos/la-ilusion-del-crecimiento-sin-capacidad/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-08-13T13:37:00",
+      "modified": "2026-08-07T01:46:21"
+    },
+    {
+      "id": 15,
+      "slug": "la-diferencia-entre-informacion-y-comprension",
+      "canonical": "https://rauvia.com.mx/recursos/la-diferencia-entre-informacion-y-comprension/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-08-11T13:25:00",
+      "modified": "2026-08-07T01:34:54"
+    },
+    {
+      "id": 11,
+      "slug": "que-debe-existir-antes-de-un-crm",
+      "canonical": "https://rauvia.com.mx/recursos/que-debe-existir-antes-de-un-crm/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-08-08T13:16:00",
+      "modified": "2026-08-07T01:23:25"
+    },
+    {
+      "id": 1,
+      "slug": "cuando-una-empresa-deja-de-avanzar",
+      "canonical": "https://rauvia.com.mx/recursos/cuando-una-empresa-deja-de-avanzar/",
+      "status": "publish",
+      "type": "post",
+      "date": "2026-08-06T23:20:55",
+      "modified": "2026-08-07T00:02:59"
+    }
+  ]
+}
