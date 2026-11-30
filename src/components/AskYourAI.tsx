@@ -3,7 +3,26 @@ import {AI_ASSISTANTS, assistantHref, buildAiQuestionPrompt, type AiAssistant} f
 import {AssistantIcons} from './AssistantIcons';
 import './AskYourAI.css';
 
-type CopyStatus = {kind: 'idle'} | {kind: 'ok' | 'error'; assistant: AiAssistant};
+// Copia síncrona con un textarea temporal fuera de pantalla; devuelve el foco al enlace pulsado.
+function legacyCopy(text: string, restoreFocus: HTMLElement): boolean {
+  let ok = false;
+  const area = document.createElement('textarea');
+  try {
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.setAttribute('aria-hidden', 'true');
+    area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+  } catch { ok = false; }
+  area.remove();
+  restoreFocus.focus({preventScroll: true});
+  return ok;
+}
+
+type CopyStatus ={kind: 'idle'} | {kind: 'ok' | 'error'; assistant: AiAssistant};
 
 // Bloque «Pregunta a tu IA», debajo de la imagen hero del post. ChatGPT y Claude reciben la pregunta
 // escrita en el enlace (?q=); además se copia al portapapeles como respaldo. Gemini: copiar y pegar.
@@ -19,13 +38,16 @@ export default function AskYourAI({canonicalUrl}: {canonicalUrl: string}) {
   useEffect(() => { if (status.kind === 'error') promptRef.current?.select(); }, [status]);
 
   // Se llama dentro del gesto del usuario; el enlace navega sin esperar a la promesa.
-  function copyFor(assistant: AiAssistant) {
+  // Doble vía para asegurar la copia: copia síncrona clásica (funciona aunque la Clipboard API falte o se
+  // rechace) y Clipboard API. Basta con que una funcione.
+  function copyFor(assistant: AiAssistant, link: HTMLElement) {
     const current = ++attempt.current;
     const done = (kind: 'ok' | 'error') => () => { if (current === attempt.current) setStatus({kind, assistant}); };
+    const legacyOk = legacyCopy(prompt, link);
     try {
-      if (!window.isSecureContext || !navigator.clipboard?.writeText) { done('error')(); return; }
-      navigator.clipboard.writeText(prompt).then(done('ok'), done('error'));
-    } catch { done('error')(); }
+      if (!window.isSecureContext || !navigator.clipboard?.writeText) { done(legacyOk ? 'ok' : 'error')(); return; }
+      navigator.clipboard.writeText(prompt).then(done('ok'), done(legacyOk ? 'ok' : 'error'));
+    } catch { done(legacyOk ? 'ok' : 'error')(); }
   }
 
   let message = '';
@@ -41,7 +63,7 @@ export default function AskYourAI({canonicalUrl}: {canonicalUrl: string}) {
 
   return (
     <section className="rv-ai-question" aria-labelledby={`${id}-title`} data-rv-ai-question="" data-clarity-mask="true">
-      <h2 id={`${id}-title`} className="rv-ai-question__title">Resume esta publicación de blog con:</h2>
+      <h2 id={`${id}-title`} className="rv-ai-question__title">Analiza tu situación a partir de esta publicación con:</h2>
 
       <ul className="rv-ai-question__actions">
         {AI_ASSISTANTS.map(assistant => {
@@ -54,7 +76,7 @@ export default function AskYourAI({canonicalUrl}: {canonicalUrl: string}) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-assistant={assistant.id}
-                onClick={() => copyFor(assistant)}
+                onClick={event => copyFor(assistant, event.currentTarget)}
               >
                 <Icon className="rv-ai-question__icon" />
                 <span className="rv-ai-question__sr">{assistant.prefill ? 'Abrir la pregunta en ' : 'Copiar la pregunta y abrir '}</span>

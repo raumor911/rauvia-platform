@@ -31,7 +31,7 @@ const desk = {width: 1280, height: 800};
 let p = await page(desk); await shot(p, '01-escritorio-debajo-del-hero');
 await clickAndWait(p, 'chatgpt', 'ok'); await shot(p, '02-escritorio-chatgpt-abre-con-la-pregunta');
 await clickAndWait(p, 'gemini', 'ok'); await shot(p, '03-escritorio-gemini-copiada-sin-nota'); await p.close();
-p = await page(desk, {init: () => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); }});
+p = await page(desk, {init: () => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); document.execCommand = () => false; }});
 await clickAndWait(p, 'gemini', 'error'); await shot(p, '04-escritorio-gemini-copia-fallida-manual', 200); await p.close();
 p = await page({width: 375, height: 812, deviceScaleFactor: 2, isMobile: true, hasTouch: true}, {mobile: true}); await shot(p, '05-movil-375', 200); await p.close();
 p = await page({width: 320, height: 640, deviceScaleFactor: 2, isMobile: true, hasTouch: true}, {mobile: true}); await shot(p, '06-movil-320', 120); await p.close();

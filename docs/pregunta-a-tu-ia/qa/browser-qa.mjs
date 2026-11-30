@@ -75,13 +75,16 @@ R.checks.block_after_hero_before_cta = await page.evaluate(() => {
 R.checks.storage = await page.evaluate(() => Object.keys(localStorage));
 await page.close();
 
-// Copia rechazada: Gemini muestra la pregunta seleccionada; ChatGPT ya la lleva en la URL.
-const deny = () => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); };
-for (const id of ['gemini', 'chatgpt']) {
-  const p = await newPage(undefined, deny);
+// Copia: si la Clipboard API se rechaza, la copia clásica la rescata; si fallan ambas, aparece la pregunta.
+const denyApi = () => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); };
+const denyAll = () => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); document.execCommand = () => false; };
+for (const [name, init, id] of [['api_denied_gemini', denyApi, 'gemini'], ['all_denied_gemini', denyAll, 'gemini'], ['all_denied_chatgpt', denyAll, 'chatgpt']]) {
+  const p = await newPage(undefined, init);
+  await p.evaluate(() => navigator.clipboard.readText ? null : null);
   const tab = await clickAndCatchTab(p, id);
   await new Promise(r => setTimeout(r, 200));
-  R.checks[`copy_denied_${id}`] = {opened: new URL(tab.url).origin + new URL(tab.url).pathname, status: await status(p), ...(await p.evaluate(() => {
+  const clip = await p.evaluate(() => navigator.clipboard.readText().catch(() => null));
+  R.checks[`copy_${name}`] = {opened: new URL(tab.url).origin + new URL(tab.url).pathname, clipboard_equals_prompt: clip === expected, status_kind: await p.$eval('.rv-ai-question__status', e => e.dataset.status), status: await status(p), ...(await p.evaluate(() => {
     const t = document.querySelector('.rv-ai-question__prompt');
     return t ? {manual_textarea_shown: true, focused: document.activeElement === t, selected_all: t.selectionStart === 0 && t.selectionEnd === t.value.length} : {manual_textarea_shown: false};
   }))};
