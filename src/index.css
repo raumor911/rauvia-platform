@@ -38,4 +38,8 @@
 /* Barra de navegación: casi sólida para que el logotipo y los enlaces se lean sobre secciones oscuras. */
 nav.fixed.glass-card { background-color: rgba(255, 255, 255, .94); }
 
-
+/* Anclas del contenido editorial (índice del artículo y enlaces internos) bajo el header fijo:
+   64 px en móvil y 80 px desde 768 px, más margen de lectura. Va en el CSS global para que aplique
+   también sin JavaScript, cuando el CSS del post aún no está cargado. */
+.rauvia-editorial-v2 [id] { scroll-margin-top: 80px; }
+@media (min-width: 768px) { .rauvia-editorial-v2 [id] { scroll-margin-top: 96px; } }

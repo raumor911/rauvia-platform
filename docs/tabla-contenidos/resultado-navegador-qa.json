@@ -1,0 +1,276 @@
+{
+  "captured_at_utc": "2026-11-30T19:22:05.636Z",
+  "browser": "Chrome/156.0.8078.47",
+  "checks": {
+    "desktop_1440": {
+      "mode": "side",
+      "open": true,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "tocLeft": 1068,
+      "bodyRight": 1028,
+      "paragraphWidth": 860,
+      "tocAboveBody": false,
+      "base_paragraph_width": 860,
+      "summary_does_not_collapse": true,
+      "summary_tabindex": "-1"
+    },
+    "desktop_follow": [
+      {
+        "id": "rauvia-content-se-envio-la-cotizacion-que-quedo-resuelto",
+        "hash": "#rauvia-content-se-envio-la-cotizacion-que-quedo-resuelto",
+        "headingTop": 96,
+        "headerBottom": 82,
+        "visibleBelowHeader": true,
+        "historyGrew": true,
+        "ariaCurrent": [
+          "#rauvia-content-se-envio-la-cotizacion-que-quedo-resuelto"
+        ],
+        "detailsOpen": true
+      },
+      {
+        "id": "rauvia-content-que-revisar-en-una-cotizacion-detenida",
+        "hash": "#rauvia-content-que-revisar-en-una-cotizacion-detenida",
+        "headingTop": 96,
+        "headerBottom": 82,
+        "visibleBelowHeader": true,
+        "historyGrew": true,
+        "ariaCurrent": [
+          "#rauvia-content-que-revisar-en-una-cotizacion-detenida"
+        ],
+        "detailsOpen": true
+      }
+    ],
+    "desktop_back_button": "#rauvia-content-se-envio-la-cotizacion-que-quedo-resuelto",
+    "desktop_active_on_scroll": {
+      "expected": "rauvia-content-5-decision-y-siguiente-paso",
+      "current": [
+        "rauvia-content-5-decision-y-siguiente-paso"
+      ],
+      "exactlyOne": true,
+      "stickyTop": 104,
+      "activeStyle": "700 rgb(230, 163, 0)"
+    },
+    "desktop_end": {
+      "tocBottom": -521,
+      "ctaTop": -457,
+      "footerTop": 0,
+      "noOverlap": true,
+      "lastActive": [
+        "Siguiente paso"
+      ]
+    },
+    "breakpoint_1280": {
+      "mode": "side",
+      "open": true,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "tocLeft": 988,
+      "bodyRight": 948,
+      "paragraphWidth": 860,
+      "tocAboveBody": false
+    },
+    "breakpoint_1279": {
+      "mode": "side",
+      "open": false,
+      "scrollWidth": 1279,
+      "innerWidth": 1279,
+      "tocLeft": 210,
+      "bodyRight": 1220,
+      "paragraphWidth": 860,
+      "tocAboveBody": true
+    },
+    "long_post": {
+      "mode": "side",
+      "open": true,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "tocLeft": 1068,
+      "bodyRight": 1028,
+      "paragraphWidth": 860,
+      "tocAboveBody": false,
+      "items": 17,
+      "h3": 4,
+      "inner_scrollable": {
+        "scrollHeight": 892,
+        "clientHeight": 772,
+        "maxHeight": "772px"
+      }
+    },
+    "top_mode_desktop": {
+      "mode": "top",
+      "open": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "tocLeft": 290,
+      "bodyRight": 1300,
+      "paragraphWidth": 800,
+      "tocAboveBody": true,
+      "base_paragraph_width": 800
+    },
+    "tablet_1024": {
+      "mode": "side",
+      "open": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "tocLeft": 82,
+      "bodyRight": 1004,
+      "paragraphWidth": 860,
+      "tocAboveBody": true,
+      "base_paragraph_width": 860,
+      "summary_height": 48,
+      "opens": true,
+      "link_min_height": 44
+    },
+    "tablet_1024_follow": {
+      "id": "rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra",
+      "hash": "#rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra",
+      "headingTop": 96,
+      "headerBottom": 82,
+      "visibleBelowHeader": true,
+      "historyGrew": true,
+      "ariaCurrent": [
+        "#rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra"
+      ],
+      "detailsOpen": false
+    },
+    "mobile_375": {
+      "mode": "side",
+      "open": false,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "tocLeft": 16,
+      "bodyRight": 359,
+      "paragraphWidth": 343,
+      "tocAboveBody": true,
+      "base_paragraph_width": 343,
+      "summary_height": 48,
+      "opens": true,
+      "link_min_height": 44
+    },
+    "mobile_375_follow": {
+      "id": "rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra",
+      "hash": "#rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra",
+      "headingTop": 80,
+      "headerBottom": 66,
+      "visibleBelowHeader": true,
+      "historyGrew": true,
+      "ariaCurrent": [
+        "#rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra"
+      ],
+      "detailsOpen": false
+    },
+    "mobile_320": {
+      "mode": "side",
+      "open": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "tocLeft": 16,
+      "bodyRight": 304,
+      "paragraphWidth": 288,
+      "tocAboveBody": true,
+      "base_paragraph_width": 288,
+      "summary_height": 48
+    },
+    "landscape_812": {
+      "mode": "side",
+      "open": false,
+      "scrollWidth": 812,
+      "innerWidth": 812,
+      "tocLeft": 20,
+      "bodyRight": 792,
+      "paragraphWidth": 772,
+      "tocAboveBody": true,
+      "base_paragraph_width": 772,
+      "summary_height": 48
+    },
+    "zoom200_640": {
+      "mode": "side",
+      "open": false,
+      "scrollWidth": 640,
+      "innerWidth": 640,
+      "tocLeft": 20,
+      "bodyRight": 620,
+      "paragraphWidth": 600,
+      "tocAboveBody": true,
+      "base_paragraph_width": 600,
+      "summary_height": 48
+    },
+    "keyboard_mobile": {
+      "openedWithEnter": true,
+      "tabOrder": [
+        "rv-toc__link #rauvia-content-se-envio-la-cotizacion-que-quedo-resuelto",
+        "rv-toc__link #rauvia-content-un-precio-no-responde-todas-las-preguntas-de-compra",
+        "rv-toc__link #rauvia-content-que-revisar-en-una-cotizacion-detenida"
+      ],
+      "afterEnter": {
+        "hash": "#rauvia-content-que-revisar-en-una-cotizacion-detenida",
+        "detailsOpen": false
+      }
+    },
+    "keyboard_desktop": {
+      "tabOrder": [
+        "rv-toc__link #rauvia-content-se-envio-la-cotizacion-q",
+        "rv-toc__link #rauvia-content-un-precio-no-responde-to",
+        "rv-toc__link #rauvia-content-que-revisar-en-una-cotiz"
+      ],
+      "focusOutline": "solid 3px"
+    },
+    "accessibility_tree": [
+      "navigation: Contenido del artículo",
+      "  DisclosureTriangle: EN ESTA ENTRADA [expanded=true]",
+      "  link: Se envió la cotización. ¿Qué quedó resuelto?",
+      "    StaticText: Se envió la cotización. ¿Qué quedó resuelto?",
+      "  link: Un precio no responde todas las preguntas de compra",
+      "    StaticText: Un precio no responde todas las preguntas de compra",
+      "  link: Qué revisar en una cotización detenida",
+      "    StaticText: Qué revisar en una cotización detenida"
+    ],
+    "landmarks": [
+      "(sin nombre)",
+      "Contenido del artículo"
+    ],
+    "contrast": {
+      "title": 7.24,
+      "link": 9.9,
+      "h3": 7.24,
+      "active": 14.85
+    },
+    "scroll_behavior_default": "smooth",
+    "scroll_behavior_reduced": "auto",
+    "no_js": {
+      "tocs": 1,
+      "links": 14,
+      "targetsExist": true,
+      "detailsOpenInitially": false,
+      "opensNatively": true,
+      "afterClick": {
+        "hash": "#rauvia-content-se-envio-la-cotizacion-que-quedo-resuelto",
+        "headingTop": 96
+      }
+    },
+    "load_with_hash": {
+      "id": "rauvia-content-1-correspondencia-con-la-necesidad",
+      "headingTop": 96,
+      "active": [
+        "rauvia-content-1-correspondencia-con-la-necesidad"
+      ]
+    },
+    "manual_toc_post": {
+      "autoTocs": 0,
+      "manualLinks": 5,
+      "manualTargetsExist": true
+    },
+    "post_without_toc": 0
+  },
+  "console_errors": [],
+  "console_preexisting": [
+    "rama /recursos/cotizacion-cliente-no-avanza-que-revisar/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3300' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+    "base /recursos/cotizacion-cliente-no-avanza-que-revisar/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3301' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+    "rama /recursos/empresa-tecnica-b2b-evidencia-proveedor-corporativo/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3300' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+    "rama /recursos/cuando-whatsapp-carga-con-todo-el-proceso-comercial/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3300' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+    "base /recursos/cuando-whatsapp-carga-con-todo-el-proceso-comercial/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3301' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+    "rama /recursos/prospectos-no-avanzan-demanda-seguimiento-decision/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3300' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+    "rama /recursos/cuando-una-empresa-deja-de-avanzar/: Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3300' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres"
+  ]
+}
