@@ -109,7 +109,7 @@ Chromium 156 headless:
 ## 6. Límites y decisiones para Raúl
 
 1. **VoiceOver no se probó con un lector real.** Se verificó el árbol de accesibilidad y el teclado en Chromium. Faltan Safari/VoiceOver, Firefox y dispositivos reales.
-2. **Posts con columna lateral propia (8):** el índice va arriba y plegado, no a la derecha. Es la alternativa visual que pide §3. Si Raúl lo prefiere dentro de esa columna, habría que reubicarlo sobre el HTML de WordPress.
+2. ~~Posts con columna lateral propia (8)~~: **confirmado por Raúl el 2026-11-30.** Los posts 11, 15, 18, 22, 25, 28, 31 y 34 son entradas antiguas (agosto–septiembre de 2026) con la estructura anterior de dos columnas. El índice va arriba, plegado.
 3. **Índice manual de 39 y 42:** se reutiliza tal cual. Cubre 5 de sus 10 secciones y, por debajo de 1000 px, aparece al final del artículo, porque su columna se apila. Adaptarlo exigiría reordenar el HTML de WordPress o un tratamiento especial.
 4. **Estado inicial en móvil:** plegado (§12, decisión 3). El umbral de dos H2 deja fuera solo al post 1.
 5. **Sin JavaScript, el índice no tiene estilos** (hallazgo previo de carga de CSS). Corregirlo implica enlazar el CSS del post en el `<head>` del artículo, un cambio más amplio fuera de alcance.
