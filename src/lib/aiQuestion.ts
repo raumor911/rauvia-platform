@@ -9,8 +9,8 @@ export const AI_QUESTION_SITUATION_PLACEHOLDER = '[escribe aquí tu situación o
 // Páginas de inicio oficiales, sin parámetros: no se precarga el prompt en la URL.
 export const AI_ASSISTANTS = [
   {id: 'chatgpt', name: 'ChatGPT', href: 'https://chatgpt.com/'},
-  {id: 'gemini', name: 'Gemini', href: 'https://gemini.google.com/'},
   {id: 'claude', name: 'Claude', href: 'https://claude.ai/'},
+  {id: 'gemini', name: 'Gemini', href: 'https://gemini.google.com/'},
 ] as const;
 
 const ELIGIBLE_IDS = new Set(AI_QUESTION_INVENTORY.map(p => p.id));

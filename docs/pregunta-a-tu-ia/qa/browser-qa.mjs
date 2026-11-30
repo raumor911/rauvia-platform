@@ -28,7 +28,8 @@ async function preparePage(page) {
   page.on('console', m => R.console.push({type: m.type(), text: m.text().slice(0, 300)}));
   page.on('pageerror', e => R.console.push({type: 'pageerror', text: String(e).slice(0, 300)}));
 }
-async function open(page, path = POST) { await page.goto(B + path, {waitUntil: 'networkidle0'}); await page.waitForSelector(sel); }
+// Centra el bloque para que el encabezado fijo no tape los botones al hacer clic.
+async function open(page, path = POST) { await page.goto(B + path, {waitUntil: 'networkidle0'}); await page.waitForSelector(sel); await page.$eval('.rv-ai-question__actions', e => e.scrollIntoView({block: 'center'})); }
 async function newTabFrom(page, action) {
   const target = browser.waitForTarget(t => t.opener() === page.target(), {timeout: 15000});
   await action();
@@ -52,6 +53,8 @@ R.checks.single_block = await page.$$eval(sel, n => n.length);
 R.checks.initial_prompt_canonical = (await promptValue(page)).startsWith(`Lee esta entrada de RAUVIA: ${CANON}\n`);
 await page.$eval(sel, e => e.scrollIntoView({block: 'start'}));
 await page.screenshot({path: `${shots}/escritorio-1280-inicial.png`, clip: await page.$eval(sel, e => { const r = e.getBoundingClientRect(); return {x: 0, y: r.top + scrollY - 16, width: innerWidth, height: r.height + 32}; })});
+R.checks.details_closed_by_default = await page.$eval('.rv-ai-question__details', d => !d.open);
+await page.click('.rv-ai-question__summary');
 await page.focus('.rv-ai-question__field');
 await page.keyboard.type(TYPED.split('\n')[0]); await page.keyboard.down('Shift'); await page.keyboard.press('Enter'); await page.keyboard.up('Shift'); await page.keyboard.type(TYPED.split('\n')[1]);
 const pv = await promptValue(page);
@@ -62,6 +65,7 @@ R.checks.maxlength = await page.$eval('.rv-ai-question__field', e => e.maxLength
 R.assistants = [];
 for (const a of [['chatgpt', 'ChatGPT', 'https://chatgpt.com/'], ['gemini', 'Gemini', 'https://gemini.google.com/'], ['claude', 'Claude', 'https://claude.ai/']]) {
   await page.evaluate(() => navigator.clipboard.writeText('vacío'));
+  await page.$eval('.rv-ai-question__actions', e => e.scrollIntoView({block: 'center'}));
   const tab = await newTabFrom(page, () => page.click(`a[data-assistant="${a[0]}"]`));
   await page.waitForFunction(() => document.querySelector('.rv-ai-question__status').dataset.status !== 'idle');
   const clip = await page.evaluate(() => navigator.clipboard.readText());
@@ -77,9 +81,9 @@ R.checks.storage_keys = Object.keys(JSON.parse(store).ls);
 const ax = await page.accessibility.snapshot({root: await page.$(sel), interestingOnly: true});
 const flat = []; (function walk(n) { if (!n) return; flat.push({role: n.role, name: n.name}); (n.children || []).forEach(walk); })(ax);
 R.checks.accessibility_tree = flat.filter(n => ['link', 'textbox', 'heading', 'status', 'region'].includes(n.role));
-await page.focus('.rv-ai-question__field');
+await page.focus('a[data-assistant="chatgpt"]');
 const order = [];
-for (let i = 0; i < 5; i++) { order.push(await page.evaluate(() => { const e = document.activeElement; return e.dataset.assistant || e.className.replace('rv-ai-question__', ''); })); await page.keyboard.press('Tab'); }
+for (let i = 0; i < 6; i++) { order.push(await page.evaluate(() => { const e = document.activeElement; return e.dataset.assistant || e.className.replace('rv-ai-question__', ''); })); await page.keyboard.press('Tab'); }
 R.checks.tab_order = order;
 R.checks.focus_visible_outline = await page.evaluate(() => { const a = document.querySelector('a[data-assistant="gemini"]'); a.focus(); const s = getComputedStyle(a); return s.outlineStyle + ' ' + s.outlineWidth; });
 const keyTab = await newTabFrom(page, () => page.keyboard.press('Enter'));
@@ -91,14 +95,17 @@ R.checks.contrast = await page.evaluate(() => {
   const rgb = s => s.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
   const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return +((x + .05) / (y + .05)).toFixed(2); };
-  const bg = rgb(getComputedStyle(document.querySelector('.rv-ai-question')).backgroundColor);
+  // Fondo efectivo: el primer ancestro con fondo opaco (el bloque no tiene fondo propio).
+  const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; const a = c.match(/[\d.]+/g); if (a && (a.length < 4 || +a[3] > 0)) return rgb(c); } return [255, 255, 255]; };
   const out = {};
-  for (const c of ['title', 'intro', 'label', 'privacy', 'hint', 'status']) out[c] = ratio(rgb(getComputedStyle(document.querySelector('.rv-ai-question__' + c)).color), bg);
+  for (const c of ['title', 'summary', 'intro', 'label', 'privacy', 'hint', 'status']) { const el = document.querySelector('.rv-ai-question__' + c); out[c] = ratio(rgb(getComputedStyle(el).color), bgOf(el)); }
+  const bg = bgOf(document.querySelector('.rv-ai-question__status'));
   const a = document.querySelector('.rv-ai-question__action'); out.action = ratio(rgb(getComputedStyle(a).color), rgb(getComputedStyle(a).backgroundColor));
   out.error = ratio([154, 52, 18], bg);
   return out;
 });
 // CTA editorial sigue después del bloque.
+R.checks.block_after_hero = await page.evaluate(() => !!(document.querySelector('.rauvia-post-cover').compareDocumentPosition(document.querySelector('[data-rv-ai-question]')) & Node.DOCUMENT_POSITION_FOLLOWING));
 R.checks.block_before_cta = await page.evaluate(() => { const b = document.querySelector('[data-rv-ai-question]'); const c = [...document.querySelectorAll('a')].find(a => a.textContent.includes('Conocer AETHRYON')); return !!(b && c && (b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)); });
 await page.close();
 
@@ -110,7 +117,7 @@ for (const [name, script] of [['denied', () => { navigator.clipboard.writeText =
   await open(p);
   const tab = await newTabFrom(p, () => p.click('a[data-assistant="claude"]'));
   await p.waitForFunction(() => document.querySelector('.rv-ai-question__status').dataset.status === 'error');
-  R.checks['copy_' + name] = {opened: tab.initialUrl, status: await status(p), ...(await p.evaluate(() => { const t = document.querySelector('.rv-ai-question__prompt'); return {promptFocused: document.activeElement === t, selectedAll: t.selectionStart === 0 && t.selectionEnd === t.value.length}; }))};
+  R.checks['copy_' + name] = {opened: tab.initialUrl, status: await status(p), ...(await p.evaluate(() => { const t = document.querySelector('.rv-ai-question__prompt'); return {detailsOpened: document.querySelector('.rv-ai-question__details').open, promptFocused: document.activeElement === t, selectedAll: t.selectionStart === 0 && t.selectionEnd === t.value.length}; }))};
   if (name === 'denied') await p.screenshot({path: `${shots}/escritorio-copia-fallida.png`, clip: await p.$eval(sel, e => { const r = e.getBoundingClientRect(); return {x: 0, y: r.top + scrollY - 16, width: innerWidth, height: r.height + 32}; })});
   await p.close();
 }

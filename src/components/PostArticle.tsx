@@ -57,12 +57,12 @@ export default function PostArticle({post}: {post: WPPost}) {
                   </div>
                 </FadeInUp>
               )}
-              
+
+              {/* Prueba «Pregunta a tu IA», debajo de la imagen hero: solo posts del inventario base (allowlist por ID). */}
+              {isAiQuestionEligible(post) && <AskYourAI canonicalUrl={seo.canonical} />}
+
               <RauviaEditorial htmlContent={post.content.rendered} articleTitle={post.title.rendered} />
             </div>
-
-            {/* Prueba «Pregunta a tu IA»: solo posts del inventario base (allowlist por ID). */}
-            {isAiQuestionEligible(post) && <AskYourAI canonicalUrl={seo.canonical} />}
 
             {/* CTA AL FINAL */}
             <FadeInUp delay={0.3}>

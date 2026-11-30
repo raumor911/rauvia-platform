@@ -1,9 +1,10 @@
 {
-  "captured_at_utc": "2026-11-30T18:23:51.923Z",
+  "captured_at_utc": "2026-11-30T18:40:26.163Z",
   "browser": "Chrome/156.0.8078.47",
   "checks": {
     "single_block": 1,
     "initial_prompt_canonical": true,
+    "details_closed_by_default": true,
     "prompt_updates_with_text": true,
     "unicode_and_newline_preserved": true,
     "html_treated_as_text": true,
@@ -16,11 +17,27 @@
     "accessibility_tree": [
       {
         "role": "region",
-        "name": "Pregúntale a tu IA con mejores preguntas"
+        "name": "Resume esta publicación de blog con:"
       },
       {
         "role": "heading",
-        "name": "Pregúntale a tu IA con mejores preguntas"
+        "name": "Resume esta publicación de blog con:"
+      },
+      {
+        "role": "link",
+        "name": "Copiar la pregunta y abrir ChatGPT , en una pestaña nueva"
+      },
+      {
+        "role": "link",
+        "name": "Copiar la pregunta y abrir Claude , en una pestaña nueva"
+      },
+      {
+        "role": "link",
+        "name": "Copiar la pregunta y abrir Gemini , en una pestaña nueva"
+      },
+      {
+        "role": "status",
+        "name": ""
       },
       {
         "role": "textbox",
@@ -29,30 +46,15 @@
       {
         "role": "textbox",
         "name": "Pregunta que se copiará"
-      },
-      {
-        "role": "link",
-        "name": "Copiar y abrir ChatGPT , en una pestaña nueva"
-      },
-      {
-        "role": "link",
-        "name": "Copiar y abrir Gemini , en una pestaña nueva"
-      },
-      {
-        "role": "link",
-        "name": "Copiar y abrir Claude , en una pestaña nueva"
-      },
-      {
-        "role": "status",
-        "name": ""
       }
     ],
     "tab_order": [
-      "field",
-      "prompt",
       "chatgpt",
+      "claude",
       "gemini",
-      "claude"
+      "summary",
+      "field",
+      "prompt"
     ],
     "focus_visible_outline": "solid 3px",
     "keyboard_enter_opens": {
@@ -60,25 +62,29 @@
       "status": "Pregunta copiada. Pégala en Gemini y agrega o revisa tu situación antes de enviarla."
     },
     "contrast": {
-      "title": 14.18,
-      "intro": 9.45,
-      "label": 14.18,
-      "privacy": 6.92,
-      "hint": 6.92,
-      "status": 14.18,
-      "action": 15.54,
-      "error": 6.67
+      "title": 14.03,
+      "summary": 8.78,
+      "intro": 9.9,
+      "label": 14.85,
+      "privacy": 7.24,
+      "hint": 7.24,
+      "status": 14.85,
+      "action": 14.68,
+      "error": 6.98
     },
+    "block_after_hero": true,
     "block_before_cta": true,
     "copy_denied": {
       "opened": "https://claude.ai/",
       "status": "No se pudo copiar automáticamente. Selecciona y copia el texto de la pregunta antes de pegarlo.",
+      "detailsOpened": true,
       "promptFocused": true,
       "selectedAll": true
     },
     "copy_api_absent": {
       "opened": "https://claude.ai/",
       "status": "No se pudo copiar automáticamente. Selecciona y copia el texto de la pregunta antes de pegarlo.",
+      "detailsOpened": true,
       "promptFocused": true,
       "selectedAll": true
     },
@@ -87,7 +93,7 @@
       "innerWidth": 375,
       "blockLeft": 16,
       "blockRight": 359,
-      "actionMinHeight": 45.5625,
+      "actionMinHeight": 48,
       "actionsWithinBlock": true
     },
     "layout_movil-320": {
@@ -95,7 +101,7 @@
       "innerWidth": 320,
       "blockLeft": 16,
       "blockRight": 304,
-      "actionMinHeight": 45.5625,
+      "actionMinHeight": 48,
       "actionsWithinBlock": true
     },
     "layout_zoom-200-640": {
@@ -103,7 +109,7 @@
       "innerWidth": 640,
       "blockLeft": 20,
       "blockRight": 620,
-      "actionMinHeight": 45.5625,
+      "actionMinHeight": 48,
       "actionsWithinBlock": true
     },
     "reduced_motion_transition": "0s",
@@ -119,12 +125,12 @@
           "rel": "noopener noreferrer"
         },
         {
-          "href": "https://gemini.google.com/",
+          "href": "https://claude.ai/",
           "target": "_blank",
           "rel": "noopener noreferrer"
         },
         {
-          "href": "https://claude.ai/",
+          "href": "https://gemini.google.com/",
           "target": "_blank",
           "rel": "noopener noreferrer"
         }
@@ -142,7 +148,7 @@
   "console": {
     "total": 28,
     "errors": 28,
-    "note": "Errores: analítica bloqueada a propósito (net::ERR_FAILED) y /api/events 500 por falta de credenciales MySQL locales (tracker page_view preexistente). Ninguno contiene texto del visitante."
+    "note": "Errores: analítica bloqueada a propósito (net::ERR_FAILED) y /api/events sin base de datos local (tracker page_view preexistente; DB_HOST=db.invalid). Ninguno contiene texto del visitante."
   },
   "storage_with_marker": [],
   "notes": [],

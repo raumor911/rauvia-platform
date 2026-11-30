@@ -89,6 +89,8 @@ try {
       });
       assert.match(block, /role="status" aria-live="polite"/);
       assert.match(block, /data-clarity-mask="true"/);
+      const cover = html.indexOf('class="rauvia-post-cover"');
+      assert.ok(cover > -1 && cover < html.indexOf('data-rv-ai-question'), 'debajo de la imagen hero');
       assert.ok(html.indexOf('data-rv-ai-question') < html.indexOf('Conocer AETHRYON'), 'antes del CTA editorial');
       const head = html.match(/<head>([\s\S]*?)<\/head>/i)[1];
       assert.equal((head.match(/rel="canonical"/g) || []).length, 1);
