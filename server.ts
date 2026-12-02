@@ -26,6 +26,12 @@ import {createIndexNow, authorized, sitemapSnapshot, validateUrl} from './server
 async function startServer() {
   const app = express();
 
+  // Cabeceras de seguridad en todas las respuestas de Express (HSTS solo para este host, sin subdominios ni preload).
+  app.use((_req, res, next) => {
+    res.set({'Strict-Transport-Security': 'max-age=15552000', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN'});
+    next();
+  });
+
   // Canonicalize once before static, WordPress and fallback responses.
   app.use(aiCrawlerMiddleware);
   app.use(createCanonicalRedirectMiddleware(publicRoutes));

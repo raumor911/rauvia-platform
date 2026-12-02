@@ -14,42 +14,42 @@
     "outsideHero": "0a0b1d7a7290709120fc580165f43ac4db46e966ffadae47dc0060aa638cf0c5"
   },
   "/": {
-    "head": "30c79ae8c4b514368ec07f7d5d877aa8c3e7cc8f18da4ac778b00e13bd3d94bb",
+    "head": "7b9001b8e9bd2571e665c293688cefb5ff1b600389c7fa47f896b5a0c0c503b1",
     "h1": [
       "HAZ QUE TU EMPRESA SEA MÁS FÁCIL DE ENTENDER Y ENCONTRAR."
     ],
-    "outsideHero": "51c6f670c93858875d9d9039034e2a227c26bc5d14c57dd59a6b43c72dce38c7"
+    "outsideHero": "50fc8f51d74c86fe46ef0eb63e61cc659f4c2278e2dcbe8a0baa93b0f3a4f54f"
   },
   "/nosotros": {
-    "head": "599ab91eb181b163fb25abebdf4aacf14fc2476d3ae634b884a29c87546e4980",
+    "head": "435197e6d37b2c400abe2fdcdb5d2d71f50dcbfe8bd5ca2dd2e8533adca5bcc1",
     "h1": [
       "TRABAJO ESPECIALIZADO Y TECNOLOGÍA PARA RESOLVER PROBLEMAS REALES ."
     ],
     "outsideHero": "9e72f823964bd3ebc5423db063b9760959c97aaa0aaee466f95895ce250c7ff9"
   },
   "/soluciones": {
-    "head": "b181f27b7d710e53a31404fafb8d7ab10cf5c7ba961964581379a112787fa99b",
+    "head": "8fdcf89b60409667cb910257122da69385b33ef91692289fdf5d02a17e76556d",
     "h1": [
       "Empieza por lo que hoy frena a tu empresa ."
     ],
     "outsideHero": "34f7fbaf6c9239b6c0175887091b4a364b429e6572d581740d79c7eee623a250"
   },
   "/aethryon": {
-    "head": "4bc5ed844bef9d3b05b7cc5ec73df49837d30ecc6f844191ff2d0cdb33bd083b",
+    "head": "85151549c471aab96ffbf89c16582bdd34e05824c78978c14e5352c6f103fcdf",
     "h1": [
       "IDENTIFICA QUÉ ESTÁ FRENANDO EL CRECIMIENTO DE TU EMPRESA ."
     ],
     "outsideHero": "567712e515a35cbd68cacfc5a6ed59df5b4f346546bc3e71ec59a4c3f287a27b"
   },
   "/recursos": {
-    "head": "af668f74d6d216b952a778cfd75ffc83eba377d5669d1570cf5b75d204a11847",
+    "head": "12c5c3d84720c587233fb1c72afcfd6e584824e3231e6a134e74e7bc285d1bfb",
     "h1": [
       "Recursos"
     ],
     "outsideHero": "d7d17c1135181a84f86a30fea7507c8f7e994ae3e60134aa99a24ebaefc3ac34"
   },
   "/frente-comercial": {
-    "head": "a1e3c64e1b1833ef188617915fdb0e1e159f4c590a969ab68297683f4a4ce1e4",
+    "head": "6bf5ebef453925b0936da5575e1622c00fa46d7d23dd8c8bfb063f798da662ac",
     "h1": [
       "Haz más fácil entender, confiar y avanzar con tu empresa."
     ],
@@ -70,14 +70,14 @@
     "outsideHero": "f7dd95a9285f6f43f2123e3d3d1b49a92b5fa037961d3743204d4e4765512433"
   },
   "/casos": {
-    "head": "2ff1e390bb6f97fa8232cbb36fecb759aba486c87ad459934009153f047baf12",
+    "head": "5de40e242027880ce74f47dc3c6211839d5f89d9d7594d75a38c8abb1e033635",
     "h1": [
       "Casos y evidencia"
     ],
     "outsideHero": "fae80cfac38cd3ee47f9678ea54970aa279cb4d877caaa991f7e2c00f76c0970"
   },
   "/casos/infraestructura-temporal-b2b": {
-    "head": "b5c1994e59ad6ed94a2e6859c01f2c6adc449068f623441455b5f6dd724a1b42",
+    "head": "51c194dacf2f23ca1180162e63a9c19f55ea89150aca085965c10bb6c56e6d20",
     "h1": [
       "De generar conversaciones a construir un sistema para entender la demanda."
     ],
@@ -133,28 +133,28 @@
     "outsideHero": "5415849fc26f91256def80211f28c0d6c93bd1ba4b3e2622ae061ef17f61a96c"
   },
   "/aviso-de-privacidad": {
-    "head": "38c1b77f0f84ac5aa8d64632933f8afc7584c6b622f20dae812cc9289fa6f34f",
+    "head": "8c8c547c775942b67ebe9e33fd5314fb6081cd75cb1d61fe1098968d90699677",
     "h1": [
       "RAUVIA"
     ],
     "outsideHero": "10f19dbdd9a2545cc51d7f0fb37181e98558f7afbb20a73b2a9c7317860601f6"
   },
   "/contacto-rauvia": {
-    "head": "304e6492bace661a184cce70ade572afddce68638a82362344c0e2fc0ea34e30",
+    "head": "e591d02e985faed262c56c736ed14be94058feedabcbdf401f85f62e04c9c8c9",
     "h1": [
       "Contacto"
     ],
     "outsideHero": "dcd9c89da276d3b6eff9fc79de86a32ea96b0b00cb6694497a9a361462e6b65e"
   },
   "/terminos": {
-    "head": "cbc4abbf5534e2d34073822aca210696145c307497d3d77f81fec3240e448401",
+    "head": "75bf6c5d4e400283aa316ad0fb93d59b9569719534a3de88f46429529d3d7b09",
     "h1": [
       "RAUVIA"
     ],
     "outsideHero": "1602f42e061488a43c954ca1f0e03417fcc841d798ed29eebf4a0eb6c073132f"
   },
   "/seo-ai": {
-    "head": "116dd418ec993af57e267653e0761472686720046e89bca36fdd4b944c238a9c",
+    "head": "4d3ec75afdfbc47663eea158a51bc329cf8571a84c0ba771f81742c8e24d402d",
     "h1": [
       "Prepara tu empresa para las búsquedas con IA en 2027"
     ],
@@ -210,21 +210,21 @@
     "outsideHero": "601e9a188455d9af46d4a1a33e19a7901b9b83b0fd80d33a4a230c7bb9eeb83e"
   },
   "/trayectoria": {
-    "head": "dbbaac8b4374bac4f2091c4d1cd8a7e634a60b41612e38db5c84093ebcfa32bb",
+    "head": "2db812ef51b17e8dc90b74250c531d165a4e48bb2d5d73c03c7e874c853b6d98",
     "h1": [
       "Tu presencia digital debe evolucionar con tu empresa."
     ],
     "outsideHero": "45f18e59d2364f255622b7dfccfddb3e06155d11ac38a7fe3bc9b8b0f3cf33a3"
   },
   "/rauviaweb": {
-    "head": "c01ca659a23706fdb00af8d0210e0439038e96d81293c49ea4126acbaaa0dec8",
+    "head": "2aca46e0cf416327fa3c49290487178f4abdceb8b7bd42e7b0aff7eaa6742a4e",
     "h1": [
       "Una presencia profesional que explique qué haces y cómo contactarte."
     ],
     "outsideHero": "b8846478f20a32a7b027a4919dfe07c76271a7f6638192c692c33e68d217ca80"
   },
   "/casos/presencia-posicionamiento-profesional": {
-    "head": "df4fddf629acff9321029af9cdf56756b95b7afda81bdbadb9442c277c0ec02e",
+    "head": "9dd7bfee6551c02cbd9dfa14ef5ac4733d1fc5bd4cb692ffbf16846297a741f2",
     "h1": [
       "De la experiencia profesional a una presencia que comunica capacidades"
     ],

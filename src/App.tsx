@@ -41,8 +41,10 @@ export function AppLayout({posts, stalePosts, staticRender=false}: {stalePosts?:
         <>
           <TrackingRouteObserver />
           <div className={mobile ? "rv-main-site min-h-screen bg-rauvia-bg" : "min-h-screen bg-rauvia-bg"} data-main-route={mobile ? (location.pathname.replace(/\/+$/, '') || 'home') : undefined}>
+            <a className="rv-skip" href="#contenido">Saltar al contenido</a>
             <header><Navbar mobileLayer={mobile} /></header>
             
+            <span id="contenido" tabIndex={-1} />
             <main>
               {staticRender ? routeContent : <Suspense fallback={<p role="status" className="px-5 pt-28 pb-12 text-rauvia-navy">Cargando página…</p>}>{routeContent}</Suspense>}
             </main>

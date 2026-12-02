@@ -171,6 +171,19 @@
         "name": "AETHRYON",
         "description": "Sistema de análisis y convergencia desarrollado por RAUVIA para estructurar decisiones.",
         "url": "https://rauvia.com.mx/aethryon/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          }
+        ]
       }
     ],
     "h1": [
@@ -298,6 +311,25 @@
         "publisher": {
           "@id": "https://rauvia.com.mx/#organization"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/soluciones/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Soluciones",
+            "item": "https://rauvia.com.mx/soluciones/"
+          }
+        ]
       }
     ],
     "h1": [
@@ -398,6 +430,25 @@
         "publisher": {
           "@id": "https://rauvia.com.mx/#organization"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/aethryon/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AETHRYON",
+            "item": "https://rauvia.com.mx/aethryon/"
+          }
+        ]
       }
     ],
     "h1": [
@@ -671,6 +722,25 @@
         "publisher": {
           "@id": "https://rauvia.com.mx/#organization"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/frente-comercial/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Frente Comercial",
+            "item": "https://rauvia.com.mx/frente-comercial/"
+          }
+        ]
       }
     ],
     "h1": [
@@ -814,6 +884,25 @@
         "publisher": {
           "@id": "https://rauvia.com.mx/#organization"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/nosotros/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Nosotros",
+            "item": "https://rauvia.com.mx/nosotros/"
+          }
+        ]
       }
     ],
     "h1": [
@@ -908,6 +997,25 @@
         "publisher": {
           "@id": "https://rauvia.com.mx/#organization"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/recursos/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Recursos",
+            "item": "https://rauvia.com.mx/recursos/"
+          }
+        ]
       }
     ],
     "h1": [
@@ -1001,6 +1109,25 @@
         "publisher": {
           "@id": "https://rauvia.com.mx/#organization"
         }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://rauvia.com.mx/casos/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://rauvia.com.mx/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Casos",
+            "item": "https://rauvia.com.mx/casos/"
+          }
+        ]
       }
     ],
     "h1": [

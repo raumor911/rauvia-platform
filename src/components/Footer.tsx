@@ -46,7 +46,7 @@ export default function Footer({mobileLayer=false}: {mobileLayer?:boolean}) {
          <Link to="/aethryon/" className="absolute inset-0 block group cursor-pointer" title="Conocer más sobre AETHRYON">
            <img 
                src="/media/aethryon-end-screen-blueprint.svg"
-               loading={mobileLayer ? "lazy" : undefined} 
+               loading="lazy" width={1600} height={520} 
                alt="AETHRYON Blueprint" 
                className="w-full h-full object-cover object-center absolute inset-0 scale-[2] md:scale-100 group-hover:scale-[2.02] md:group-hover:scale-[1.01] transition-transform opacity-40 md:opacity-100"
            />
@@ -101,6 +101,7 @@ export default function Footer({mobileLayer=false}: {mobileLayer?:boolean}) {
             <Link to="/recursos/" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Blog</Link>
             <Link to="/trayectoria/" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Trayectoria</Link>
             <Link to="/casos/" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Casos</Link>
+            <Link to="/nosotros/" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Sobre nosotros</Link>
             <Link to="/aviso-de-privacidad/" rel="privacy-policy" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Aviso de Privacidad</Link>
             <Link to="/terminos/" rel="terms-of-service" title="Términos y condiciones" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Términos y condiciones</Link>
             <Link to="/contacto-rauvia/" rel="contact" className="text-slate-500 hover:text-slate-300 text-xs tracking-wider uppercase py-3 flex items-center min-h-[44px] transition-colors">Contacto</Link>

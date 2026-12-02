@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, User, Loader2 } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
 import { cn } from '../lib/utils';
 import { trackEvent } from '../lib/analytics';
 
@@ -11,6 +10,12 @@ type Message = {
 
 export default function AIAssistantWidget({mobileLayer=false}: {mobileLayer?:boolean}) {
   const [isOpen, setIsOpen] = useState(false);
+  // El intérprete de Markdown se descarga al abrir el asistente; si falla, el texto se muestra tal cual.
+  const [Markdown, setMarkdown] = useState<React.ComponentType<{children: string}> | null>(null);
+  useEffect(() => {
+    if (!isOpen || Markdown) return;
+    import('react-markdown').then(module => setMarkdown(() => module.default)).catch(() => {});
+  }, [isOpen, Markdown]);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -158,7 +163,7 @@ export default function AIAssistantWidget({mobileLayer=false}: {mobileLayer?:boo
               )}>
                 {msg.role === 'assistant' ? (
                   <div className="markdown-body prose prose-sm max-w-none prose-p:leading-relaxed prose-headings:font-bold prose-headings:text-rauvia-navy">
-                    <ReactMarkdown>{msg.content}</ReactMarkdown>
+                    {Markdown ? <Markdown>{msg.content}</Markdown> : <p>{msg.content}</p>}
                   </div>
                 ) : (
                   msg.content
