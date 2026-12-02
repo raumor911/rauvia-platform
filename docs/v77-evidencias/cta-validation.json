@@ -1,7 +1,7 @@
 {
   "version": "v77",
-  "capturedAt": "2026-12-02T17:37:31.274Z",
-  "source": "Chrome (puppeteer) sobre dist/ local, commit base a00adc8 + working tree",
+  "capturedAt": "2026-12-02T18:21:17.257Z",
+  "source": "Chrome (puppeteer) sobre dist/ local, commit base b7eb02f + working tree",
   "approval": {
     "status": "pending",
     "by": null,
@@ -230,7 +230,7 @@
     "src/styles/mobileExperience.css": "c901cfa32dadc8aaecdcde9852c173eebcb46b1f02c8674ae98e153411bf26b3",
     "src/pages/SolucionesPage.tsx": "50ffb71ea94afe82efabe858228da8679749b1dc5204052b45e4e1694f6c1275",
     "src/pages/NosotrosPage.tsx": "37f98ec35bb507ce05bef6e0cc746c166ebad7a03362a38a50bf342d6332275c",
-    "src/App.tsx": "fefc039970f9b8ba6ac4831c63d26354e666352d0469663262f42bc49a5c6921",
+    "src/App.tsx": "8358b91b3c4bb9bb8508c8aca85a94bd90404ec80cd8eb45e94276a451fbbb99",
     "src/pages/AethryonPage.tsx": "c1c516787fed21e5a6da56f32ac27ea1581efd38cb6a3d2d687125630054abc8",
     "src/pages/FrenteComercialPage.tsx": "eea5bc730b367e358423265bb89a8e65c92f4b36f8a16091f7445b1d3e2f48be",
     "src/pages/CasosIndexPage.tsx": "dcfec9bbc28e2299011fb9fdb8d3814a5027d3a4a0689c41fcef8d2b79a5f2f0",

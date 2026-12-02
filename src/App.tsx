@@ -6,7 +6,6 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { GeoProvider } from './context/GeoContext';
-import GeoBanner from './components/GeoBanner';
 import TrackingRouteObserver from './components/TrackingRouteObserver';
 import AIAssistantWidget from './components/AIAssistantWidget';
 
@@ -51,7 +50,6 @@ export function AppLayout({posts, stalePosts, staticRender=false}: {stalePosts?:
             <Footer mobileLayer={mobile} />
           </div>
           <AIAssistantWidget mobileLayer={mobile} />
-          <GeoBanner />
         </>
       </HelmetProvider>
     </GeoProvider>
