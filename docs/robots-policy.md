@@ -10,4 +10,8 @@
   - Bingbot
   - OAI-SearchBot
   - ChatGPT-User
+  - Entrenamiento del corpus (`ai-train=yes`, autorizado por Raúl el 2026-12-02): GPTBot, Google-Extended, ClaudeBot
+  - Búsqueda en vivo: Claude-SearchBot, PerplexityBot, Google-CloudVertexBot
+  - Solicitudes de una persona usuaria: Claude-User, Perplexity-User, Google-NotebookLM
+- **Content-Signal:** `ai-train=no` en todos los grupos, incluido `*`, salvo los tres de entrenamiento.
 - Se referencia `https://rauvia.com.mx/sitemap.xml`.

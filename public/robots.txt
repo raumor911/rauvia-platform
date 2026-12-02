@@ -58,4 +58,106 @@ Disallow: /*?s=
 Disallow: /preview/
 Disallow: /drafts/
 
+# Rastreadores de IA: entrenamiento del corpus (autorizado por Raúl el 2026-12-02).
+User-agent: GPTBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+# Rastreadores de IA: búsqueda en vivo.
+User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+User-agent: Google-CloudVertexBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+# Rastreadores de IA: solicitudes iniciadas por una persona usuaria.
+User-agent: Claude-User
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
+User-agent: Google-NotebookLM
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-login.php
+Disallow: /blog/wp-includes/
+Disallow: /*?s=
+Disallow: /preview/
+Disallow: /drafts/
+
 Sitemap: https://rauvia.com.mx/sitemap.xml

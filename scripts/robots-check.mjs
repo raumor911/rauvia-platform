@@ -51,7 +51,7 @@ export const isAllowed = (groups, agent, urlPath) => {
   return best ? best.allow : true;
 };
 
-export const AGENTS = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'CCBot', 'ClaudeBot', 'AgenteSinGrupo'];
+export const AGENTS = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Google-Extended', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-CloudVertexBot', 'Claude-User', 'Perplexity-User', 'Google-NotebookLM', 'CCBot', 'AgenteSinGrupo'];
 export const PATHS = ['/', '/soluciones/', '/blog/wp-admin/', '/blog/wp-admin/admin-ajax.php', '/blog/wp-login.php', '/blog/wp-includes/x.js', '/buscar?s=x', '/preview/', '/drafts/'];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
