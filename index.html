@@ -34,6 +34,78 @@
     <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-N6PVQJQ3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
+    <!-- WebMCP: herramientas para agentes dentro del navegador. Tres son de solo lectura; solicitar_contacto solo se registra
+         si el servidor tiene activo /api/contacto y pide confirmación a la persona antes de enviar.
+         Van en línea para que se detecten sin descargar el bundle; tests/webmcp.test.mjs comprueba que los datos sigan a src/config/entity.ts. -->
+    <script data-webmcp>
+      (function () {
+        if (!(document.modelContext || navigator.modelContext)) return;
+        var organization = {
+          name: 'RAUVIA',
+          legalName: 'RAUVIA CONSULTORIA Y DESARROLLO TECNOLOGICO',
+          url: 'https://rauvia.com.mx',
+          description: 'RAUVIA combina trabajo especializado, metodología y tecnología para resolver problemas y desarrollar capacidades comerciales, operativas y tecnológicas en empresas.',
+          telephone: '+52 55 8649 4076',
+          sameAs: ['https://www.facebook.com/rauviaconsulting/', 'https://www.instagram.com/rauviaconsulting/', 'https://www.linkedin.com/company/rauvia/'],
+          founder: 'Raúl Antonio Morales Domínguez'
+        };
+        var pages = [['/', 'Inicio'], ['/soluciones/', 'Soluciones'], ['/aethryon/', 'AETHRYON'], ['/casos/', 'Casos'],
+          ['/nosotros/', 'Nosotros'], ['/trayectoria/', 'Trayectoria'], ['/recursos/', 'Recursos'],
+          ['/aviso-de-privacidad/', 'Aviso de privacidad'], ['/terminos/', 'Términos y condiciones'], ['/contacto-rauvia/', 'Contacto']];
+        function tool(name, description, read) {
+          return {name: name, description: description, inputSchema: {type: 'object', properties: {}, additionalProperties: false},
+            annotations: {readOnlyHint: true},
+            execute: function () { return Promise.resolve({content: [{type: 'text', text: JSON.stringify(read(), null, 2)}]}); }};
+        }
+        var tools = [
+          tool('get_organization', 'Datos públicos de RAUVIA: nombre, descripción, teléfono, redes y fundador.', function () { return organization; }),
+          tool('get_contact', 'Canales públicos de contacto de RAUVIA (WhatsApp y teléfono). No envía mensajes.', function () {
+            return {whatsapp: 'https://wa.me/525586494076', telephone: organization.telephone, privacyEmail: 'privacidad@rauvia.com.mx'};
+          }),
+          tool('list_pages', 'Páginas principales de rauvia.com.mx con su URL.', function () {
+            return pages.map(function (page) { return {title: page[1], url: new URL(page[0], window.location.origin).href}; });
+          })
+        ];
+        function register(item) {
+          try {
+            // La especificación expone la API en document; navigator se conserva para implementaciones anteriores.
+            var result = document.modelContext ? document.modelContext.registerTool(item) : navigator.modelContext.registerTool(item);
+            if (result && result.catch) result.catch(function () {});
+          } catch (error) { /* ya registrada o API incompleta */ }
+        }
+        tools.forEach(register);
+
+        function reply(text, isError) { return {content: [{type: 'text', text: text}], isError: Boolean(isError)}; }
+        var contactTool = {
+          name: 'solicitar_contacto',
+          description: 'Envía una solicitud de contacto a RAUVIA. La persona debe confirmar el envío y aceptar el aviso de privacidad (https://rauvia.com.mx/aviso-de-privacidad/).',
+          inputSchema: {type: 'object', additionalProperties: false, required: ['nombre', 'email', 'mensaje', 'acepta_privacidad'], properties: {
+            nombre: {type: 'string', minLength: 2, maxLength: 100, description: 'Nombre de la persona'},
+            email: {type: 'string', format: 'email', maxLength: 254, description: 'Correo electrónico de contacto'},
+            mensaje: {type: 'string', minLength: 10, maxLength: 2000, description: 'Motivo de la consulta, sin datos sensibles'},
+            acepta_privacidad: {type: 'boolean', description: 'true solo si la persona aceptó el aviso de privacidad'}
+          }},
+          annotations: {readOnlyHint: false},
+          execute: function (input) {
+            var data = {nombre: input.nombre, email: input.email, mensaje: input.mensaje, acepta_privacidad: input.acepta_privacidad === true};
+            if (!window.confirm('¿Enviar esta solicitud a RAUVIA y aceptar su aviso de privacidad?\n\nNombre: ' + data.nombre + '\nCorreo: ' + data.email + '\nMensaje: ' + data.mensaje))
+              return Promise.resolve(reply('La persona no autorizó el envío. No se envió nada.', true));
+            return fetch('/api/contacto', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
+              .then(function (response) {
+                return response.json().then(function (body) {
+                  return response.ok ? reply('La solicitud de contacto fue recibida.')
+                    : reply([body.error].concat(body.detalles || []).join(' '), true);
+                });
+              })
+              .catch(function () { return reply('No se pudo enviar la solicitud. Contacto por WhatsApp: https://wa.me/525586494076', true); });
+          }
+        };
+        fetch('/api/contacto')
+          .then(function (response) { return response.json(); })
+          .then(function (state) { if (state.disponible) register(contactTool); })
+          .catch(function () {});
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

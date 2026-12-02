@@ -16,6 +16,7 @@ import { attachInboundHttpSocketTracking, destroyAllInboundHttpSockets } from '.
 import { getSafeUrlMeta } from './server/observability/redaction.js';
 import { withRequestContext } from './server/observability/context.js';
 
+import {createContactApi, configuredSinks} from './server/contact/handler';
 import {wordpressCache} from './server/wordpress/cache';
 import {resourceCards} from './server/wordpress/resources';
 import {canonicalPath} from './src/seo/buildMetaTags';
@@ -101,6 +102,16 @@ async function startServer() {
     const request = createHttpTask(req, res, 'api_events_request'); let error: unknown = null;
     try { await handleTrackEvent(req, res); }
     catch (err) { error = err; throw err; }
+    finally { request.finish(error); }
+  });
+
+  // Solicitudes de contacto (formulario o agentes vía WebMCP).
+  const contact = createContactApi({enabled: process.env.CONTACT_ENABLED === 'true', sinks: configuredSinks()});
+  app.get('/api/contacto', contact.status);
+  app.post('/api/contacto', async (req, res) => {
+    const request = createHttpTask(req, res, 'api_contacto_request'); let error: unknown = null;
+    try { await contact.submit(req, res); }
+    catch (err) { error = err; if (!res.headersSent) res.status(500).json({error: 'Error interno'}); }
     finally { request.finish(error); }
   });
 
