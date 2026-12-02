@@ -152,20 +152,21 @@ test('el nodo asset:soluciones del grafo tiene título y descripción de catálo
   assert.equal(g.nodes.filter(n => n.type === 'Offering').length, 9);
 });
 
-test('robots.txt: política intacta y, agente por agente, /blog/wp-admin/ bloqueado, / permitido y Content-Signal presente', () => {
+test('robots.txt: política por agente y, /blog/wp-admin/ bloqueado, / permitido y Content-Signal presente', () => {
   const txt = read('public/robots.txt'), groups = parseRobots(txt);
   const policy = 'search=yes, ai-input=yes, ai-train=no';
-  assert.equal(groups.length, 5);
-  assert.deepEqual(groups.map(g => g.agents[0]), ['*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user']);
-  assert.doesNotMatch(txt, /GPTBot|CCBot|ClaudeBot|Google-Extended|anthropic|Bytespider/i, 'sin bloqueos por agente de usuario (R-1)');
+  const training = ['gptbot', 'google-extended', 'claudebot']; // único caso con ai-train=yes (decisión de Raúl, 2026-12-02)
+  assert.deepEqual(groups.map(g => g.agents[0]), ['*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user', ...training,
+    'claude-searchbot', 'perplexitybot', 'google-cloudvertexbot', 'claude-user', 'perplexity-user', 'google-notebooklm']);
+  assert.doesNotMatch(txt, /^Disallow:\s*\/\s*$/m, 'sin bloqueos por agente de usuario (R-1)');
   assert.doesNotMatch(txt, /consulting|Ensure all AI and LLM bots/i);
   assert.ok(txt.includes('Los rastreadores sin grupo propio siguen el grupo `*`.'));
   const star = groups[0];
   for (const g of groups) {
-    assert.deepEqual(g.signals, [policy], g.agents[0]);
+    assert.deepEqual(g.signals, [training.includes(g.agents[0]) ? policy.replace('ai-train=no', 'ai-train=yes') : policy], g.agents[0]);
     assert.deepEqual(g.rules, star.rules, g.agents[0]); // mismas líneas Allow/Disallow que el grupo *
   }
-  for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'UnaAraña']) {
+  for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Google-Extended', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-CloudVertexBot', 'Claude-User', 'Perplexity-User', 'Google-NotebookLM', 'UnaAraña']) {
     assert.equal(isAllowed(groups, agent, '/'), true, agent + ' /');
     assert.equal(isAllowed(groups, agent, '/soluciones/'), true, agent + ' /soluciones/');
     for (const p of ['/blog/wp-admin/', '/blog/wp-login.php', '/blog/wp-includes/a.js', '/preview/', '/drafts/', '/x?s=1']) assert.equal(isAllowed(groups, agent, p), false, `${agent} ${p}`);

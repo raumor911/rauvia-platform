@@ -12,7 +12,8 @@ const noInput = {type: 'object', properties: {}, additionalProperties: false};
 const readOnly = {readOnlyHint: true};
 
 export function registerWebMcpTools() {
-  const mc = (navigator as any).modelContext;
+  // La especificación expone la API en document; navigator se conserva para implementaciones anteriores.
+  const mc = (document as any).modelContext || (navigator as any).modelContext;
   if (!mc || typeof mc.registerTool !== 'function') return;
   const o: any = ENTITIES.organization;
   const tools = [

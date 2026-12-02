@@ -18,9 +18,24 @@ export function baseEntities() {
   return [{ '@context':'https://schema.org', '@type':'Organization', ...ENTITIES.organization, founder:{'@id':ENTITIES.founder['@id']} },
     {'@context':'https://schema.org', '@type':'WebSite', ...ENTITIES.website, publisher:{'@id':ENTITIES.organization['@id']}}];
 }
+const SITE = 'https://rauvia.com.mx/';
+// Nombres cortos de la miga; las rutas con BreadcrumbList propio no usan esta tabla y el resto toma su título.
+const crumbNames: Record<string,string> = {nosotros:'Nosotros',soluciones:'Soluciones',aethryon:'AETHRYON',recursos:'Recursos',casos:'Casos',
+  'frente-comercial':'Frente Comercial','contacto-rauvia':'Contacto','aviso-de-privacidad':'Aviso de Privacidad',terminos:'Términos y condiciones',
+  'seo-ai':'SEO para IA',trayectoria:'Trayectoria',rauviaweb:'RAUVIAWEB'};
+function breadcrumbFor(seo: PageSeo): object[] {
+  const canonical = seo.canonical;
+  if (!canonical?.startsWith(SITE) || seo.robots?.includes('noindex') || safeJson(seo.schema || []).includes('"BreadcrumbList"')) return [];
+  const segments = canonical.slice(SITE.length).split('/').filter(Boolean);
+  const items = [{name:'Inicio',item:SITE}, ...segments.map((segment,i) => ({
+    name: crumbNames[segment] || (seo.ogTitle || seo.title).split(' | ')[0],
+    item: SITE + segments.slice(0,i+1).join('/') + '/',
+  }))];
+  return [{'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:items.map((entry,i) => ({'@type':'ListItem',position:i+1,...entry}))}];
+}
 export function schemasFor(seo: PageSeo) {
   const seen = new Set<string>();
-  return [...(seo.schema || []).map((item:any)=>item['@type']==='Person'&&item['@id']===ENTITIES.founder['@id']?personSchema():item), ...baseEntities()].filter((item: any) => {
+  return [...(seo.schema || []).map((item:any)=>item['@type']==='Person'&&item['@id']===ENTITIES.founder['@id']?personSchema():item), ...baseEntities(), ...breadcrumbFor(seo)].filter((item: any) => {
     const key = item['@id'] || safeJson(item);
     if (seen.has(key)) return false;
     seen.add(key); return true;

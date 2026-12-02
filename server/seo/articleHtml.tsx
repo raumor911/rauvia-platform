@@ -13,7 +13,7 @@ import PostStatus, {articleStatusSeo} from '../../src/components/PostStatus';
 export function renderArticleHtml(shell: string, path: string, result: PostResult) {
   const seo=result.post ? articleSeo(result.post).seo : articleStatusSeo(path, result.status === 404 ? 404 : 503);
   const body=renderToStaticMarkup(<StaticRouter location={path}><GeoProvider><div className="min-h-screen bg-rauvia-bg">
-    <header><Navbar /></header><main>{result.post ? <PostArticle post={result.post} /> : <PostStatus status={result.status === 404 ? 404 : 503} />}</main><Footer />
+    <a className="rv-skip" href="#contenido">Saltar al contenido</a><header><Navbar /></header><span id="contenido" tabIndex={-1} /><main>{result.post ? <PostArticle post={result.post} /> : <PostStatus status={result.status === 404 ? 404 : 503} />}</main><Footer />
   </div></GeoProvider></StaticRouter>);
   return renderHtml(shell,body,seo,{path,status:result.status,post:result.post});
 }

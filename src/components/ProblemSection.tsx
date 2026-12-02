@@ -5,22 +5,22 @@ export default function ProblemSection() {
     {
       title: "OPORTUNIDADES QUE SE ENFRÍAN",
       description: "Hay consultas o cotizaciones, pero cuesta saber qué ocurrió y cómo avanzar.",
-      icon: <img loading="lazy" src="/media/01-oportunidades.svg" alt="Oportunidades" className="w-10 h-10" />
+      icon: <img loading="lazy" width={40} height={40} src="/media/01-oportunidades.svg" alt="Oportunidades" className="w-10 h-10" />
     },
     {
       title: "CRECIMIENTO QUE AUMENTA DEPENDENCIA",
       description: "El dueño o ciertas personas siguen concentrando decisiones, información o seguimiento.",
-      icon: <img loading="lazy" src="/media/02-dependencia.svg" alt="Dependencia" className="w-10 h-10" />
+      icon: <img loading="lazy" width={40} height={40} src="/media/02-dependencia.svg" alt="Dependencia" className="w-10 h-10" />
     },
     {
       title: "LA OFERTA NO SE ENTIENDE",
       description: "El conocimiento está ahí, pero cuesta convertirlo en una propuesta fácil de comprender y comprar.",
-      icon: <img loading="lazy" src="/media/03-oferta.svg" alt="Oferta" className="w-10 h-10" />
+      icon: <img loading="lazy" width={40} height={40} src="/media/03-oferta.svg" alt="Oferta" className="w-10 h-10" />
     },
     {
       title: "CAPACIDAD MAYOR A LO PROYECTADO",
       description: "La operación, clientes y experiencia están por encima de su comunicación externa.",
-      icon: <img loading="lazy" src="/media/04-capacidad.svg" alt="Capacidad" className="w-10 h-10" />
+      icon: <img loading="lazy" width={40} height={40} src="/media/04-capacidad.svg" alt="Capacidad" className="w-10 h-10" />
     }
   ];
 

@@ -40,14 +40,18 @@ function LegacyNavbar() {
   }, [isOpen]);
 
   // Focus trap
+  const wasOpen = useRef(false);
   useEffect(() => {
     if (!isOpen) {
-      // Return focus to the toggle button when menu closes
+      // Return focus to the toggle button when menu closes (never on page load)
+      if (!wasOpen.current) return;
+      wasOpen.current = false;
       const toggleBtn = document.getElementById('menu-toggle-btn');
       toggleBtn?.focus();
       return;
     }
     
+    wasOpen.current = true;
     const panel = panelRef.current;
     if (!panel) return;
     

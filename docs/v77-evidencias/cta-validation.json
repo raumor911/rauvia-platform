@@ -1,7 +1,7 @@
 {
   "version": "v77",
-  "capturedAt": "2026-11-27T06:15:58.544Z",
-  "source": "Chrome (puppeteer) sobre dist/ local, commit base 07e4511 + working tree",
+  "capturedAt": "2026-12-02T17:37:31.274Z",
+  "source": "Chrome (puppeteer) sobre dist/ local, commit base a00adc8 + working tree",
   "approval": {
     "status": "pending",
     "by": null,
@@ -225,12 +225,12 @@
   "geometryToleranceCssPx": 1,
   "sourceHashes": {
     "src/components/HeroSection.tsx": "cedf6e0fbe9e5e7033e6ed353332648d5c6b82d86afa541f0d31154f52a9cf0a",
-    "src/components/Footer.tsx": "28f5c51e08624a89c6b1bc699e1f221aa78831cae48c319779f8c5e7f89acc15",
-    "src/components/AethryonCore.tsx": "1342c48d27d5afd6cb840d37d4ca027e99d43fa7f07a6809b7ebfac9d0c4f87c",
+    "src/components/Footer.tsx": "643b448276e69837f0d1b422e2a072c14a3c48f563ccb551d571924bf6072c54",
+    "src/components/AethryonCore.tsx": "ae8923bf1302e6fc1db8f79597d8a0797a2d4fec96199932ebcceca552ae5503",
     "src/styles/mobileExperience.css": "c901cfa32dadc8aaecdcde9852c173eebcb46b1f02c8674ae98e153411bf26b3",
     "src/pages/SolucionesPage.tsx": "50ffb71ea94afe82efabe858228da8679749b1dc5204052b45e4e1694f6c1275",
     "src/pages/NosotrosPage.tsx": "37f98ec35bb507ce05bef6e0cc746c166ebad7a03362a38a50bf342d6332275c",
-    "src/App.tsx": "c01b68b6b3c633f5715fe66a804ad52852eef5fb04b7b66ce461dff0d2f99706",
+    "src/App.tsx": "fefc039970f9b8ba6ac4831c63d26354e666352d0469663262f42bc49a5c6921",
     "src/pages/AethryonPage.tsx": "c1c516787fed21e5a6da56f32ac27ea1581efd38cb6a3d2d687125630054abc8",
     "src/pages/FrenteComercialPage.tsx": "eea5bc730b367e358423265bb89a8e65c92f4b36f8a16091f7445b1d3e2f48be",
     "src/pages/CasosIndexPage.tsx": "dcfec9bbc28e2299011fb9fdb8d3814a5027d3a4a0689c41fcef8d2b79a5f2f0",

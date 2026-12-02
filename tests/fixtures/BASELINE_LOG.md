@@ -465,3 +465,13 @@ Semánticos: 59 · Contenido: 17
 - rau004-main-baseline.json /aviso-de-privacidad contenido
 - rau004-main-baseline.json /terminos contenido
 - rau004-main-baseline.json /seo-ai contenido
+
+## 2026-12-02 · rendimiento (Core Web Vitals)
+Motivo: width/height en los iconos de Inicio (único cambio verificado en el contenido de «/»). Solo se actualiza esa entrada.
+Semánticos: 0 · Contenido: 1
+- rau004-main-baseline.json / contenido
+
+## 2026-12-02 · auditoría SEO y accesibilidad
+Motivo: BreadcrumbList en las páginas que no lo tenían, enlace «Saltar al contenido» y «Sobre nosotros» en el pie.
+Actualizadas solo las entradas que coincidían en main (rau004, v72 de las rutas principales y SEO de AETHRYON), tras comprobar que no hay otra diferencia.
+Quedan sin tocar las que ya fallaban en main: /recursos (contenido) y el HTML excluido.

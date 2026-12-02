@@ -20,6 +20,7 @@ export default function Logo({ variant = 'default', className = "" }: LogoProps)
             src={logoSrc} 
             width={851}
             height={289}
+            loading="lazy"
             alt="RAUVIA" 
             className="h-10 md:h-12 w-auto max-w-none flex-shrink-0 object-contain brightness-0 invert"
             onError={() => setImgError(true)}
