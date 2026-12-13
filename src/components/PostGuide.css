@@ -59,6 +59,9 @@
 .rauvia-editorial-v2 table :is(caption,th,td), .rauvia-editorial-v2 table :is(th,td) :is(p,li) { text-align:center; }
 .rauvia-editorial-v2 table :is(th,td) { vertical-align:middle; }
 
+/* Diagramas centrados: título, tarjetas y nota. */
+.rauvia-editorial-v2 :is(.re-flow,.re-node), .rauvia-editorial-v2 :is(.re-flow,.re-node) :is(figcaption,p,li,h3,div) { text-align:center; }
+
 /* Botones de las tarjetas de cierre, centrados. */
 .rauvia-editorial-v2 .re-cta.seoai-cta > a, .rauvia-editorial-v2 .re-cta a.re-button { display:block; width:fit-content; max-width:100%; margin-inline:auto; text-align:center; }
 .rauvia-editorial-v2 .re-cta p:has(> a.re-button:only-child) { text-align:center; }
