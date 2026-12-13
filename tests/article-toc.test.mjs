@@ -45,6 +45,14 @@ test('excluye barra lateral, CTA, tarjetas, intro, cabecera, plegables, vacíos,
   assert.deepEqual(r.items.map(i => i.text), ['Uno', 'Sub', 'Dos']);
 });
 
+test('índice en línea dentro del texto: se sustituye por el automático', () => {
+  const inline = '<p><strong>En esta guía</strong></p><ul><li><a href="#rauvia-content-a">A</a></li><li><a href="#rauvia-content-b">B</a></li><li><a href="#rauvia-content-c">C</a></li></ul>';
+  const result = buildEditorialToc(inline + '<h2>A</h2><h2>B</h2>');
+  assert.deepEqual([result.mode, result.items.length, result.html.includes('En esta guía')], ['side', 2, false]);
+  const sinSecciones = buildEditorialToc(inline + '<h2>A</h2>');
+  assert.equal(sinSecciones.html.includes('En esta guía'), true);
+});
+
 test('menos de dos H2 elegibles o índice manual: sin índice; columna lateral propia: índice arriba', () => {
   assert.equal(toc('<h2>Único</h2><h3>a</h3><h3>b</h3>').reason, 'few-headings');
   const manual = toc('<div class="grid"><div class="article"><h2 id="a">A</h2><h2 id="b">B</h2><h2 id="c">C</h2></div><aside class="side"><h2>En esta guía</h2><ul><li><a href="#a">A</a></li><li><a href="#b">B</a></li><li><a href="#c">C</a></li></ul></aside></div>');

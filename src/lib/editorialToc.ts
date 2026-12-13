@@ -39,7 +39,20 @@ export function slugifyHeading(text: string) {
 type Frame = {tag: string; cls: string; links?: number};
 type Heading = {tag: 'h2' | 'h3'; openStart: number; openEnd: number; attrs: string; id?: string; text: string; excluded: boolean; formerH1: boolean};
 
+// Índice escrito a mano dentro del texto: un rótulo en negritas seguido de una lista de anclas.
+const INLINE_TOC = /<p[^>]*>\s*<strong>\s*(?:tabla de contenidos?|en esta (?:gu[ií]a|entrada)|[íi]ndice|contenidos?)\s*:?\s*<\/strong>\s*<\/p>\s*<ul[^>]*>(?:\s*<li[^>]*>\s*<a [^>]*href="#[^"]*"[^>]*>[^<]*<\/a>\s*<\/li>)+\s*<\/ul>/i;
+
+// El índice en línea se sustituye por el automático (lateral), para no mostrar dos. Si no se puede generar
+// el automático, el HTML queda como estaba. Las columnas laterales propias del post no se tocan.
 export function buildEditorialToc(html: string): EditorialToc {
+  if (INLINE_TOC.test(html)) {
+    const replaced = analyzeEditorial(html.replace(INLINE_TOC, ''));
+    if (replaced.mode !== 'none') return replaced;
+  }
+  return analyzeEditorial(html);
+}
+
+function analyzeEditorial(html: string): EditorialToc {
   const stack: Frame[] = [];
   const headings: Heading[] = [];
   const idCount = new Map<string, number>();
