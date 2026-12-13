@@ -1581,12 +1581,12 @@ export const routeSeo = {
     "schema": []
   },
   "/seo-ai": {
-    "title": "SEO para IA, GEO y AEO para empresas | RAUVIA",
-    "description": "Revisa qué pueden consultar buscadores y asistentes sobre tu empresa. Auditoría GEO con evidencia y programa de implementación verificable.",
+    "title": "Auditoría SEO para IA y GEO para empresas en México | RAUVIA",
+    "description": "Auditoría e implementación de SEO para IA para empresas en México: revisamos cómo aparece tu oferta en buscadores y asistentes, con alcance y precio publicados.",
     "canonical": "https://rauvia.com.mx/seo-ai/",
     "lang": "es-MX",
-    "ogTitle": "SEO para IA, GEO y AEO para empresas | RAUVIA",
-    "ogDescription": "Revisa qué pueden consultar buscadores y asistentes sobre tu empresa. Auditoría GEO con evidencia y programa de implementación verificable.",
+    "ogTitle": "Auditoría SEO para IA y GEO para empresas en México | RAUVIA",
+    "ogDescription": "Auditoría e implementación de SEO para IA para empresas en México: revisamos cómo aparece tu oferta en buscadores y asistentes, con alcance y precio publicados.",
     "ogType": "website",
     "ogImage": "https://rauvia.com.mx/media/og-image.jpg",
     "robots": "index, follow",

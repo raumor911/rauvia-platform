@@ -39,3 +39,12 @@ export const AI_QUESTION_INVENTORY: ReadonlyArray<{id: number; slug: string}> = 
   {id: 11, slug: "que-debe-existir-antes-de-un-crm"},
   {id: 1, slug: "cuando-una-empresa-deja-de-avanzar"},
 ];
+
+// Entradas posteriores al inventario base, autorizadas por Raúl el 2026-12-13.
+export const AI_QUESTION_ADDITIONS: ReadonlyArray<{id: number; slug: string}> = [
+  {id: 133, slug: "referencia-comercial-para-compartir-internamente"},
+  {id: 139, slug: "presentar-dos-servicios-en-un-sitio-sin-confundir"},
+  {id: 141, slug: "horarios-temporales-consultorio-vacaciones"},
+  {id: 143, slug: "elegir-primer-servicio-para-publicar-en-tu-sitio"},
+  {id: 145, slug: "linea-base-antes-de-cambiar-sitio-comercial"},
+];

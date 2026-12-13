@@ -1,6 +1,6 @@
 // Lógica pura del bloque «Pregunta a tu IA» (sin CSS ni DOM, para pruebas unitarias).
 // El prompt es texto fijo con la URL canónica del post: no contiene datos del visitante.
-import {AI_QUESTION_INVENTORY} from '../config/aiQuestionInventory';
+import {AI_QUESTION_ADDITIONS, AI_QUESTION_INVENTORY} from '../config/aiQuestionInventory';
 
 export const AI_QUESTION_SITUATION_PLACEHOLDER = '[escribe aquí tu situación o pregunta]';
 
@@ -14,7 +14,7 @@ export const AI_ASSISTANTS = [
 
 export type AiAssistant = typeof AI_ASSISTANTS[number];
 
-const ELIGIBLE_IDS = new Set(AI_QUESTION_INVENTORY.map(p => p.id));
+const ELIGIBLE_IDS = new Set([...AI_QUESTION_INVENTORY, ...AI_QUESTION_ADDITIONS].map(p => p.id));
 
 export function isAiQuestionEligible(post: {id?: unknown}): boolean {
   return typeof post.id === 'number' && ELIGIBLE_IDS.has(post.id);

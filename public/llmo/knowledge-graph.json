@@ -523,7 +523,7 @@
     {
       "id": "asset:seo-ai",
       "type": "Asset",
-      "label": "SEO para IA, GEO y AEO para empresas | RAUVIA",
+      "label": "Auditoría SEO para IA y GEO para empresas en México | RAUVIA",
       "description": "Página existente que explica seo ai; la URL procede del registro canónico vigente.",
       "rationale": "Página existente que explica seo ai; la URL procede del registro canónico vigente.",
       "status": "canonical",
@@ -6893,9 +6893,9 @@
     {
       "id": "source:seo-ai",
       "type": "Source",
-      "label": "Publicación institucional: SEO para IA, GEO y AEO para empresas | RAUVIA",
-      "description": "Referencia editorial pública de SEO para IA, GEO y AEO para empresas | RAUVIA; no constituye validación independiente.",
-      "rationale": "Referencia editorial pública de SEO para IA, GEO y AEO para empresas | RAUVIA; no constituye validación independiente.",
+      "label": "Publicación institucional: Auditoría SEO para IA y GEO para empresas en México | RAUVIA",
+      "description": "Referencia editorial pública de Auditoría SEO para IA y GEO para empresas en México | RAUVIA; no constituye validación independiente.",
+      "rationale": "Referencia editorial pública de Auditoría SEO para IA y GEO para empresas en México | RAUVIA; no constituye validación independiente.",
       "status": "supported",
       "evidenceState": "editorial",
       "visibility": "public",

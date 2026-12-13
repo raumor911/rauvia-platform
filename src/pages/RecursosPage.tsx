@@ -95,6 +95,9 @@ export default function RecursosPage({initialPosts,initialStale}: {initialPosts?
         <div className="max-w-[1600px] mx-auto">
           {unavailable && <p role="status" className="text-rauvia-gray mb-6">No pudimos actualizar los recursos. Conservamos la última información disponible; volveremos a intentarlo al regresar a esta página.</p>}
 
+          {/* Guía permanente: es una página propia, no una entrada de WordPress, así que no entra en filtros ni conteos. */}
+          <p className="text-rauvia-gray mb-8">Guía práctica: <Link to="/recursos/seo-para-ia/" className="font-semibold text-rauvia-blue underline">SEO, GEO y AEO en 2027 para empresas</Link></p>
+
           {!loading && (facets.categories.length > 0 || facets.tags.length > 0) && (
             <div className="rs-filters" role="group" aria-label="Elegir temas de interés">
               {facets.categories.length > 0 && (

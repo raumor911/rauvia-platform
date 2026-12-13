@@ -12,6 +12,7 @@ import {isAiQuestionEligible} from '../lib/aiQuestion';
 import ArticleToc from './ArticleToc';
 import {buildEditorialToc} from '../lib/editorialToc';
 import {normalizeEditorialHtml} from '../lib/editorial';
+import {addContextualLink} from '../lib/editorialLinks';
 import '../styles/pageFrontier.css';
 import '../styles/recursosFx.css';
 export default function PostArticle({post}: {post: WPPost}) {
@@ -19,7 +20,7 @@ export default function PostArticle({post}: {post: WPPost}) {
  const root=useRef<HTMLElement>(null);
  usePageFx(root);
  // HTML editorial con anclas y su índice, calculados igual en SSR y en el navegador.
- const editorial=useMemo(()=>buildEditorialToc(normalizeEditorialHtml(post.content.rendered, post.title.rendered)),[post.content.rendered, post.title.rendered]);
+ const editorial=useMemo(()=>buildEditorialToc(addContextualLink(post.slug, normalizeEditorialHtml(post.content.rendered, post.title.rendered))),[post.slug, post.content.rendered, post.title.rendered]);
 
   return (
     <>

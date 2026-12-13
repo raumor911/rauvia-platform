@@ -150,7 +150,7 @@ export default function SeoAiPage() {
 
     <section id="ejemplo" className="py-16 bg-slate-50 border-y border-slate-100 scroll-mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="seoai-h2 text-2xl md:text-3xl font-bold text-rauvia-navy mb-4" data-sa>Tres preguntas reales de compra, separadas en partes</h2>
+        <h2 className="seoai-h2 text-2xl md:text-3xl font-bold text-rauvia-navy mb-4" data-sa>Tres preguntas de compra de ejemplo, separadas en partes</h2>
         <p className="text-slate-700 mb-8 max-w-3xl" data-sa style={idx(1)}>Una respuesta útil necesita cuatro piezas. Cada una debe poder encontrarse en la información pública del proveedor, siguiendo las etapas de <a className="font-semibold text-rauvia-blue underline" href="#metodo">Cómo trabaja RAUVIA</a>. Son tres nichos distintos con el mismo método.</p>
         <div className="grid lg:grid-cols-3 gap-6">
           {examples.map((ex, n) => <article key={ex.niche} className="seoai-card seoai-example rounded-lg border border-slate-200 bg-white p-5" data-sa style={idx(n)}>
@@ -265,7 +265,7 @@ export default function SeoAiPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="seoai-h2 text-2xl md:text-3xl font-bold text-rauvia-navy mb-8" data-sa>Preguntas frecuentes</h2>
         <div className="space-y-6">
-          {faqs.map(([q, a], i) => <div key={q} className="seoai-faq" data-sa style={idx(i)}><h3 className="text-lg font-bold text-rauvia-navy mb-2">{q}</h3><p className="text-slate-700">{a}</p></div>)}
+          {faqs.map(([q, a], i) => <div key={q} className="seoai-faq" data-sa style={idx(i)}><h3 className="text-lg font-bold text-rauvia-navy mb-2">{q}</h3><p className="text-slate-700">{a}{i === 0 && <> <Link to="/recursos/seo-para-ia/" className="seoai-link font-semibold text-rauvia-blue underline">Ver la guía para medir si apareces en asistentes</Link></>}</p></div>)}
         </div>
       </div>
     </section>
