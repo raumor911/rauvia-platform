@@ -15,12 +15,18 @@ import {normalizeEditorialHtml} from '../lib/editorial';
 import {addContextualLink} from '../lib/editorialLinks';
 import '../styles/pageFrontier.css';
 import '../styles/recursosFx.css';
+import '../pages/SeoAiPage.css';
+import './PostGuide.css';
+import {applyGuideStyle} from '../lib/editorialGuide';
+import usePostMotion from '../hooks/usePostMotion';
 export default function PostArticle({post}: {post: WPPost}) {
  const {authorName, image:featuredMedia, seo}=articleSeo(post);
  const root=useRef<HTMLElement>(null);
  usePageFx(root);
  // HTML editorial con anclas y su índice, calculados igual en SSR y en el navegador.
  const editorial=useMemo(()=>buildEditorialToc(addContextualLink(post.slug, normalizeEditorialHtml(post.content.rendered, post.title.rendered))),[post.slug, post.content.rendered, post.title.rendered]);
+ const html=useMemo(()=>applyGuideStyle(editorial.html),[editorial.html]);
+ usePostMotion(root,html);
 
   return (
     <>
@@ -72,7 +78,7 @@ export default function PostArticle({post}: {post: WPPost}) {
                 </div>
                 {editorial.mode !== 'none' && <ArticleToc items={editorial.items} mode={editorial.mode} />}
                 <div className="rv-post-layout__body">
-                  <RauviaEditorial htmlContent={post.content.rendered} articleTitle={post.title.rendered} preparedHtml={editorial.html} />
+                  <RauviaEditorial htmlContent={post.content.rendered} articleTitle={post.title.rendered} preparedHtml={html} />
                 </div>
               </div>
             </div>
