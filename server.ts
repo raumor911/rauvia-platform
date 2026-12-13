@@ -452,6 +452,19 @@ async function startServer() {
     const {renderResourcesHtml} = await import('./server/seo/resourcesHtml');
     const distPath = path.join(process.cwd(), 'dist');
     const shell = await fs.promises.readFile(path.join(distPath,'shell.html'),'utf8');
+    // Las entradas llevan su hoja de estilos en el HTML, para verse igual antes de (o sin) JavaScript.
+    // Sin manifiesto la entrada se sirve igual; el navegador carga los estilos al arrancar.
+    const manifest = await fs.promises.readFile(path.join(distPath,'.vite','manifest.json'),'utf8').then(JSON.parse).catch(() => ({}));
+    const styles = new Set<string>(), seen = new Set<string>();
+    const collect = (key: string) => {
+      if (seen.has(key) || !manifest[key]) return;
+      seen.add(key);
+      (manifest[key].imports || []).forEach(collect);
+      (manifest[key].css || []).forEach((file: string) => styles.add(file));
+    };
+    collect('src/pages/PostPage.tsx');
+    const articleShell = shell.replace('</head>', [...styles].filter(file => !shell.includes(file))
+      .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`).join('') + '</head>');
     // One startup refresh, shared with incoming readers; no extra interval.
     const warmup=beginTrackedTask('wordpress_resources_warmup','internal_task');
     void wordpressCache.getPostsSnapshot().then(({posts,stale})=>warmup.complete({posts:posts.length,stale}))
@@ -485,7 +498,7 @@ async function startServer() {
       try {
         const slug=req.params[0];
         const result=await wordpressCache.getPost(slug);
-        const html=renderArticleHtml(shell,canonicalPath(`/recursos/${encodeURIComponent(slug)}`),result);
+        const html=renderArticleHtml(articleShell,canonicalPath(`/recursos/${encodeURIComponent(slug)}`),result);
         res.status(result.status).type('html');
         res.set('Cache-Control','no-store');
         if (result.status===503) res.set('Retry-After','60');

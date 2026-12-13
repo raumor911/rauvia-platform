@@ -1,0 +1,75 @@
+/* Entradas con el estilo de la guía: las clases .seoai-* vienen de pages/SeoAiPage.css; aquí solo se
+   resuelven choques con los estilos editoriales y los diagramas propios de las entradas. */
+.rauvia-editorial-v2 h2.seoai-h2 { padding-bottom:.65rem; }
+.rauvia-editorial-v2 :is(.re-side,.re-cta) h2.seoai-h2 { padding-bottom:0; }
+.rauvia-editorial-v2 :is(.re-side,.re-cta) h2.seoai-h2::after { display:none; }
+
+.rauvia-editorial-v2 .re-table-scroll:has(.seoai-table) { border:0; border-radius:10px; }
+.rauvia-editorial-v2 table.seoai-table { border-collapse:separate; }
+@media (max-width:860px) { .rauvia-editorial-v2 .seoai-table caption { display:block; width:100%; } }
+.rauvia-editorial-v2 .seoai-table thead th { background:#0a2540; color:#fff; border:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+.rauvia-editorial-v2 .seoai-table thead th strong { color:inherit; }
+.rauvia-editorial-v2 .seoai-table tbody th { background:#f1f5f9; color:#0a2540; border-top:1px solid #e2e8f0; border-bottom:0; }
+.rauvia-editorial-v2 .seoai-table td { border-top:1px solid #e2e8f0; border-bottom:0; color:#334155; }
+
+.rauvia-editorial-v2 details.seoai-details { padding:0; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:.7rem; }
+.rauvia-editorial-v2 details.seoai-details > p { padding:0 1.1rem 1rem; margin:0; }
+
+.rauvia-editorial-v2 ol.seoai-steps { list-style:none; padding-left:0; }
+.rauvia-editorial-v2 ol.seoai-steps > li { padding:1rem 1rem 1rem 3.4rem; margin:0; }
+.rauvia-editorial-v2 ol.seoai-steps > li::marker { content:''; }
+
+.rauvia-editorial-v2 .re-example { margin:28px 0; padding:1.25rem 1.5rem; border-left:4px solid #e6a300; border-radius:0 10px 10px 0; background:#fff; box-shadow:0 10px 30px -18px rgba(10,37,64,.4); }
+.rauvia-editorial-v2 .re-example > :first-child { margin-top:0; }
+.rauvia-editorial-v2 .re-example > :last-child { margin-bottom:0; }
+
+/* Diagramas de flujo: inicio en navy, tarjetas con filo dorado, ramas en columnas. */
+.rauvia-editorial-v2 .re-flow { margin:32px 0; padding:24px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; container-type:inline-size; }
+.rauvia-editorial-v2 .re-flow > figcaption { margin:0 0 18px; color:#0a2540; font-size:16px; font-weight:700; text-align:left; }
+.rauvia-editorial-v2 .re-start { padding:14px 18px; border-radius:10px; background:#0a2540; color:#fff; text-align:center; font-weight:700; line-height:1.5; }
+.rauvia-editorial-v2 .re-start strong { color:#ffd766; }
+.rauvia-editorial-v2 .re-arrow { text-align:center; color:#e6a300; font-size:26px; line-height:1.4; padding:4px 0; }
+.rauvia-editorial-v2 .re-split { width:2px; height:24px; margin:0 auto; background:#94a3b8; }
+.rauvia-editorial-v2 .re-branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:14px; margin:8px 0; }
+.rauvia-editorial-v2 .re-branch { min-width:0; }
+.rauvia-editorial-v2 .re-node { padding:16px; border:1px solid #cbd5e1; border-radius:10px; background:#f8fafc; font-size:16px; line-height:1.6; }
+.rauvia-editorial-v2 .re-node > strong:first-child { display:block; margin-bottom:6px; color:#1e4a74; }
+.rauvia-editorial-v2 .re-node p { margin:0; }
+.rauvia-editorial-v2 .re-action { background:#fffbeb; border-color:#eac469; }
+.rauvia-editorial-v2 .re-note { margin:16px 0 0; font-size:14px; color:#52657a; }
+
+/* Pasos y paneles de las entradas antiguas: las mismas tarjetas que los pasos de la guía. */
+.rauvia-editorial-v2 :is(.re-step,.re-panel) { position:relative; margin:0 0 .9rem; padding:1.1rem 1.25rem; border:1px solid #e2e8f0; border-radius:10px; background:#fff; }
+.rauvia-editorial-v2 .re-panel::before { content:''; position:absolute; left:0; right:0; top:0; height:3px; border-radius:10px 10px 0 0; background:linear-gradient(90deg,#e6a300,#1e4a74); }
+.rauvia-editorial-v2 .re-compare > .re-panel { margin:0; }
+.rauvia-editorial-v2 .re-step > .re-number { display:grid; place-items:center; width:1.9rem; height:1.9rem; border-radius:50%; background:#0a2540; color:#ffd766; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; }
+.rauvia-editorial-v2 .re-step > :last-child, .rauvia-editorial-v2 .re-panel > :last-child { margin-bottom:0; }
+
+/* Cierre: bloque navy y enlace como botón dorado. */
+.rauvia-editorial-v2 .re-cta.seoai-cta { border-radius:14px; }
+.rauvia-editorial-v2 .re-cta.seoai-cta p { color:#fff; }
+.rauvia-editorial-v2 .re-cta.seoai-cta > a { display:inline-block; padding:12px 18px; border-radius:8px; background:#e6a300; color:#0a2540; font-weight:700; line-height:1.4; text-decoration:none; }
+.rauvia-editorial-v2 .re-cta.seoai-cta > a:hover { background:#ffd766; }
+
+/* Texto corrido justificado, con guiones para no abrir huecos en celular. Tablas, diagramas y títulos quedan a la izquierda. */
+.rauvia-editorial-v2 :is(p,li) { text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; }
+.rauvia-editorial-v2 :is(table,.re-flow) :is(p,li) { text-align:left; -webkit-hyphens:manual; hyphens:manual; }
+
+/* Tablas centradas: título, encabezados y celdas (también las fichas de celular). */
+.rauvia-editorial-v2 table :is(caption,th,td), .rauvia-editorial-v2 table :is(th,td) :is(p,li) { text-align:center; }
+.rauvia-editorial-v2 table :is(th,td) { vertical-align:middle; }
+
+/* Diagramas centrados: título, tarjetas y nota. */
+.rauvia-editorial-v2 :is(.re-flow,.re-node), .rauvia-editorial-v2 :is(.re-flow,.re-node) :is(figcaption,p,li,h3,div) { text-align:center; }
+
+/* Botones de las tarjetas de cierre, centrados. */
+.rauvia-editorial-v2 .re-cta.seoai-cta > a, .rauvia-editorial-v2 .re-cta a.re-button { display:block; width:fit-content; max-width:100%; margin-inline:auto; text-align:center; }
+.rauvia-editorial-v2 .re-cta, .rauvia-editorial-v2 .re-cta :is(h2,h3,p,li) { text-align:center; -webkit-hyphens:manual; hyphens:manual; }
+
+/* Movimiento: solo posición y líneas decorativas. */
+.rauvia-editorial-v2 .pg-in { animation:pg-rise .6s cubic-bezier(.2,.7,.2,1); }
+.rauvia-editorial-v2 h2.seoai-h2.pg-wait::after, .rauvia-editorial-v2 .pg-wait .seoai-card::before { transform:scaleX(0); }
+@keyframes pg-rise { from { transform:translateY(22px); } to { transform:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .rauvia-editorial-v2 *, .rauvia-editorial-v2 *::before, .rauvia-editorial-v2 *::after { animation:none !important; transition:none !important; }
+}

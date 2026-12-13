@@ -24,6 +24,12 @@ const legacyClasses: Record<string, string> = {
   'rauvia-checklist': 're-checklist',
   'wp-block-table': 're-wp-table', 'wp-block-image': 're-image',
   'wp-block-columns': 're-compare', 'wp-block-column': 're-panel',
+  // Entradas con estilos propios (.rv-article y diagramas); el estilo lo pone el sitio.
+  example: 're-example', 'translation-steps': 're-translation', callout: 're-insight',
+  start: 're-start', branches: 're-branches', 'site-paths': 're-branches', node: 're-node',
+  arrow: 're-arrow', action: 're-action', note: 're-note',
+  'flow-example': 're-flow', 'flow-start': 're-start', 'flow-split': 're-split', 'flow-branches': 're-branches',
+  'flow-branch': 're-branch', 'flow-node': 're-node', 'flow-arrow': 're-arrow', 'flow-action': 're-action', 'flow-note': 're-note',
 };
 
 function titleKey(value: string) {
