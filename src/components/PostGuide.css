@@ -64,7 +64,7 @@
 
 /* Botones de las tarjetas de cierre, centrados. */
 .rauvia-editorial-v2 .re-cta.seoai-cta > a, .rauvia-editorial-v2 .re-cta a.re-button { display:block; width:fit-content; max-width:100%; margin-inline:auto; text-align:center; }
-.rauvia-editorial-v2 .re-cta p:has(> a.re-button:only-child) { text-align:center; }
+.rauvia-editorial-v2 .re-cta, .rauvia-editorial-v2 .re-cta :is(h2,h3,p,li) { text-align:center; -webkit-hyphens:manual; hyphens:manual; }
 
 /* Movimiento: solo posición y líneas decorativas. */
 .rauvia-editorial-v2 .pg-in { animation:pg-rise .6s cubic-bezier(.2,.7,.2,1); }
