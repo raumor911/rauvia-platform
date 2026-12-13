@@ -55,6 +55,10 @@
 .rauvia-editorial-v2 :is(p,li) { text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; }
 .rauvia-editorial-v2 :is(table,.re-flow) :is(p,li) { text-align:left; -webkit-hyphens:manual; hyphens:manual; }
 
+/* Tablas centradas: título, encabezados y celdas (también las fichas de celular). */
+.rauvia-editorial-v2 table :is(caption,th,td), .rauvia-editorial-v2 table :is(th,td) :is(p,li) { text-align:center; }
+.rauvia-editorial-v2 table :is(th,td) { vertical-align:middle; }
+
 /* Botones de las tarjetas de cierre, centrados. */
 .rauvia-editorial-v2 .re-cta.seoai-cta > a, .rauvia-editorial-v2 .re-cta a.re-button { display:block; width:fit-content; max-width:100%; margin-inline:auto; text-align:center; }
 .rauvia-editorial-v2 .re-cta p:has(> a.re-button:only-child) { text-align:center; }
