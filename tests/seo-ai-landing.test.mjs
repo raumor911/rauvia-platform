@@ -12,11 +12,11 @@ const dist = new URL('../dist/seo-ai/index.html', import.meta.url);
 
 test('SEO AI: metadata del contrato', () => {
   // Especificación 2027 v1.0: el hub evoluciona su título, H1 y descripción.
-  assert.equal(seo.title, 'SEO para IA, GEO y AEO para empresas | RAUVIA');
+  assert.equal(seo.title, 'Auditoría SEO para IA y GEO para empresas en México | RAUVIA');
   assert.equal(seo.canonical, 'https://rauvia.com.mx/seo-ai/');
   assert.equal(seo.lang, 'es-MX');
   assert.equal(seo.robots, 'index, follow');
-  assert.match(seo.description, /^Revisa qué pueden consultar buscadores y asistentes sobre tu empresa/);
+  assert.match(seo.description, /^Auditoría e implementación de SEO para IA para empresas en México/);
   assert.doesNotMatch(seo.description, /garant/i);
 });
 
@@ -96,7 +96,7 @@ test('SEO AI: copy fuente de la página (secciones, anclas y límites)', () => {
 test('SEO AI: HTML inicial prerenderizado (requiere npm run build)', {skip: !existsSync(dist)}, () => {
   const html = readFileSync(dist, 'utf8');
   assert.match(html, /<html lang="es-MX"/);
-  assert.match(html, /<title>SEO para IA, GEO y AEO para empresas \| RAUVIA<\/title>/);
+  assert.match(html, /<title>Auditoría SEO para IA y GEO para empresas en México \| RAUVIA<\/title>/);
   assert.equal([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m => m[1]).join(), 'https://rauvia.com.mx/seo-ai/');
   assert.doesNotMatch(html, /noindex/i);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);

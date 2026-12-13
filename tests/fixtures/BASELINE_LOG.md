@@ -475,3 +475,11 @@ Semánticos: 0 · Contenido: 1
 Motivo: BreadcrumbList en las páginas que no lo tenían, enlace «Saltar al contenido» y «Sobre nosotros» en el pie.
 Actualizadas solo las entradas que coincidían en main (rau004, v72 de las rutas principales y SEO de AETHRYON), tras comprobar que no hay otra diferencia.
 Quedan sin tocar las que ya fallaban en main: /recursos (contenido) y el HTML excluido.
+
+## 2026-12-13 · intención y enlaces de /seo-ai/
+Motivo: title y description de /seo-ai/, texto del H2 y enlace a la guía en sus preguntas; en /soluciones/, enlace a la auditoría GEO.
+Actualizadas solo /seo-ai y /soluciones (coincidían en main). /recursos ya fallaba en main (contenido) y no se toca.
+Semánticos: 1 · Contenido: 2
+- rau004-main-baseline.json /seo-ai head (title/meta)
+- rau004-main-baseline.json /seo-ai contenido
+- rau004-main-baseline.json /soluciones contenido

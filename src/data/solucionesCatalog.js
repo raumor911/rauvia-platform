@@ -62,6 +62,7 @@ export const soluciones = [
     url: `${BASE}/seo-ai/`,
     path: '/seo-ai/',
     linkLabel: 'Ver alcance y precio de SEO para IA',
+    extraLink: {label: 'Auditoría GEO: precio y alcance', url: `${BASE}/seo-ai/auditoria/`, path: '/seo-ai/auditoria/'},
     priceSource: ['seo-ai-auditoria', 'seo-ai-implementacion'],
     llms: '[SEO para IA](https://rauvia.com.mx/seo-ai/): Prepara y verifica la información pública de una empresa para que buscadores y asistentes puedan encontrar qué vende, para qué sirve y dónde lo entrega. Se ofrece como [auditoría](https://rauvia.com.mx/seo-ai/auditoria/) y como [implementación](https://rauvia.com.mx/seo-ai/implementacion/). No promete posiciones, menciones ni citas.'
   },
