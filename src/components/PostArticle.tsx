@@ -67,7 +67,7 @@ export default function PostArticle({post}: {post: WPPost}) {
               {/* Índice a la derecha (modo lateral, ≥1280 px) o plegable arriba del artículo. */}
               <div className={`rv-post-layout${editorial.mode === 'side' ? ' rv-post-layout--side' : ''}`}>
                 <div className="rv-post-layout__lead">
-                  {/* Prueba «Pregunta a tu IA», debajo de la imagen hero: solo posts del inventario base (allowlist por ID). */}
+                  {/* Prueba «Pregunta a tu IA», debajo de la imagen hero: en todas las entradas. */}
                   {isAiQuestionEligible(post) && <AskYourAI canonicalUrl={seo.canonical} />}
                 </div>
                 {editorial.mode !== 'none' && <ArticleToc items={editorial.items} mode={editorial.mode} />}

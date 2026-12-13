@@ -1,4 +1,4 @@
-// Prueba «Pregunta a tu IA»: el bloque aparece exactamente una vez en cada post del inventario base
+// «Pregunta a tu IA»: el bloque aparece exactamente una vez en cada entrada, también en las nuevas,
 // y en ninguna otra ruta. Usa el servidor de producción de dist/ contra un WordPress simulado, para no
 // depender de la red ni del contenido vivo.
 import test from 'node:test';
@@ -9,7 +9,6 @@ import os from 'node:os';
 import nodePath from 'node:path';
 import {spawn} from 'node:child_process';
 import {publicRoutes} from '../scripts/public-routes.js';
-import {AI_QUESTION_INVENTORY} from '../src/config/aiQuestionInventory.ts';
 import {AI_ASSISTANTS, AI_QUESTION_SITUATION_PLACEHOLDER, assistantHref, buildAiQuestionPrompt, isAiQuestionEligible} from '../src/lib/aiQuestion.ts';
 
 const inventory = JSON.parse(fs.readFileSync(new URL('../docs/pregunta-a-tu-ia/inventario-base-2026-11-30.json', import.meta.url), 'utf8'));
@@ -18,21 +17,10 @@ const canonical = slug => `https://rauvia.com.mx/recursos/${encodeURIComponent(s
 const blockCount = html => (html.match(/data-rv-ai-question=""/g) || []).length;
 const decode = s => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-test('la allowlist coincide con el inventario base registrado', () => {
-  assert.equal(inventory.count, 32);
-  assert.equal(AI_QUESTION_INVENTORY.length, inventory.count);
-  assert.deepEqual(AI_QUESTION_INVENTORY.map(p => [p.id, p.slug]), inventory.posts.map(p => [p.id, p.slug]));
-  assert.equal(new Set(AI_QUESTION_INVENTORY.map(p => p.id)).size, inventory.count);
-  for (const p of inventory.posts) {
-    assert.equal(p.canonical, canonical(p.slug));
-    assert.equal(p.status, 'publish'); assert.equal(p.type, 'post'); assert.equal(p.production_http, 200);
-  }
-});
-
-test('elegibilidad solo por ID numérico del inventario', () => {
-  for (const p of AI_QUESTION_INVENTORY) assert.ok(isAiQuestionEligible({id: p.id}));
-  assert.equal(isAiQuestionEligible({id: 999001}), false);
-  assert.equal(isAiQuestionEligible({id: String(AI_QUESTION_INVENTORY[0].id)}), false);
+test('elegible cualquier entrada de WordPress con ID numérico', () => {
+  for (const p of inventory.posts) assert.ok(isAiQuestionEligible({id: p.id}));
+  assert.ok(isAiQuestionEligible({id: 999001}));
+  assert.equal(isAiQuestionEligible({id: '999001'}), false);
   assert.equal(isAiQuestionEligible({}), false);
 });
 
@@ -50,8 +38,8 @@ test('prompt fijo con URL canónica y enlaces: ?q= solo en ChatGPT y Claude', ()
   assert.equal(new URL(hrefs.chatgpt).searchParams.get('q'), prompt);
 });
 
-const outsider = {id: 999001, slug: 'post-futuro-fuera-de-inventario'};
-const posts = [...AI_QUESTION_INVENTORY, outsider].map((p, i) => ({...template, id: p.id, slug: p.slug,
+const nueva = {id: 999001, slug: 'entrada-publicada-despues'};
+const posts = [...inventory.posts, nueva].map((p, i) => ({...template, id: p.id, slug: p.slug,
   link: `https://blog.rauvia.com.mx/${p.slug}/`, date: `2026-11-${String(1 + (i % 28)).padStart(2, '0')}T10:00:00`,
   title: {rendered: `Entrada ${p.id}`}}));
 const fixture = http.createServer((req, res) => {
@@ -71,7 +59,7 @@ try {
   assert.ok(ready, 'servidor de producción iniciado');
 
   let rendered = 0;
-  for (const p of AI_QUESTION_INVENTORY) {
+  for (const p of [...inventory.posts, nueva]) {
     await test(`bloque una vez en post ${p.id} (${p.slug})`, async () => {
       const res = await fetch(`${base}/recursos/${p.slug}/`);
       const html = await res.text();
@@ -99,13 +87,7 @@ try {
       rendered++;
     });
   }
-  await test('total de renderizados = total del inventario', () => assert.equal(rendered, inventory.count));
-
-  await test('post publicado fuera del inventario: sin bloque', async () => {
-    const res = await fetch(`${base}/recursos/${outsider.slug}/`);
-    assert.equal(res.status, 200);
-    assert.equal(blockCount(await res.text()), 0);
-  });
+  await test('total de renderizados = inventario base más la entrada nueva', () => assert.equal(rendered, inventory.count + 1));
 
   const others = [...publicRoutes.map(r => r === '/' ? '/' : r + '/'), '/recursos/', '/recursos/seo-para-ia/', '/recursos/no-existe-ai-question/', '/ruta-inexistente-ai-question/'];
   for (const path of [...new Set(others)]) {
