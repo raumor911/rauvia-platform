@@ -51,6 +51,14 @@
 .rauvia-editorial-v2 .re-cta.seoai-cta > a { display:inline-block; padding:12px 18px; border-radius:8px; background:#e6a300; color:#0a2540; font-weight:700; line-height:1.4; text-decoration:none; }
 .rauvia-editorial-v2 .re-cta.seoai-cta > a:hover { background:#ffd766; }
 
+/* Texto corrido justificado, con guiones para no abrir huecos en celular. Tablas, diagramas y títulos quedan a la izquierda. */
+.rauvia-editorial-v2 :is(p,li) { text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; }
+.rauvia-editorial-v2 :is(table,.re-flow) :is(p,li) { text-align:left; -webkit-hyphens:manual; hyphens:manual; }
+
+/* Botones de las tarjetas de cierre, centrados. */
+.rauvia-editorial-v2 .re-cta.seoai-cta > a, .rauvia-editorial-v2 .re-cta a.re-button { display:block; width:fit-content; max-width:100%; margin-inline:auto; text-align:center; }
+.rauvia-editorial-v2 .re-cta p:has(> a.re-button:only-child) { text-align:center; }
+
 /* Movimiento: solo posición y líneas decorativas. */
 .rauvia-editorial-v2 .pg-in { animation:pg-rise .6s cubic-bezier(.2,.7,.2,1); }
 .rauvia-editorial-v2 h2.seoai-h2.pg-wait::after, .rauvia-editorial-v2 .pg-wait .seoai-card::before { transform:scaleX(0); }
