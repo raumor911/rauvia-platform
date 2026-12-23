@@ -109,8 +109,8 @@ export default function PaginaWebMedicosPage() {
     <section className="fx-hero lf-hero hub-hero"><ConvergenceField origin={[0.74, 0.5]} className="fx-field" />
       <div className="med-container hub-hero-grid">
         <div className="hub-hero-copy"><span className="med-eyebrow">Presencia digital para tu práctica</span>
-          <h1>Página web para médicos: <span>presenta tu práctica y facilita el contacto</span></h1>
-          <p className="hub-lead">Cuando alguien busca tu nombre o especialidad, necesita entender quién eres, dónde atiendes y cómo ponerse en contacto. RAUVIA crea o actualiza páginas para médicos con información profesional validada y una ruta clara para el siguiente paso.</p>
+          <h1>Diseño de páginas web para médicos <span>y consultorios</span></h1>
+          <p className="hub-lead">Creamos páginas web para médicos en México con tu especialidad, consultorio, horarios y contacto por WhatsApp. Hay una versión gratuita en dominio RAUVIA y páginas personalizadas desde $7,900 MXN + IVA.</p>
           <div className="med-actions"><CTA>Quiero crear o actualizar mi página</CTA><Link className="med-text-link" to="/seo-local-para-medicos/">Ya tengo sitio; quiero mejorar mi posicionamiento <ArrowRight size={16} aria-hidden="true" /></Link></div>
           <p className="hub-micro">Para orientarte, cuéntanos si buscas una presentación profesional, recibir solicitudes de contacto/cita o revisar un sitio existente. No compartas información clínica de pacientes.</p>
           <Link className="med-text-link" to="/pagina-web-para-consultorio-medico/">¿Necesitas presentar un equipo? Ver página para consultorio <ArrowRight size={16} aria-hidden="true" /></Link>

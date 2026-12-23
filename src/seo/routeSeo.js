@@ -1053,8 +1053,8 @@ export const routeSeo = {
     "imageAlt": "Concepto de SEO local para médicos con búsqueda, mapa, ubicación del consultorio y sitio médico."
   },
   "/pagina-web-para-medicos": {
-    "title": "Página web para médicos | Presenta tu práctica | RAUVIA",
-    "description": "Crea o actualiza tu página web para médicos. Presenta tu especialidad, trayectoria, ubicación y formas de contacto con claridad.",
+    "title": "Diseño de páginas web para médicos | RAUVIA",
+    "description": "Diseño de páginas web para médicos: especialidad, consultorio y WhatsApp. Versión gratuita o personalizada desde $7,900 MXN + IVA.",
     "canonical": "https://rauvia.com.mx/pagina-web-para-medicos/",
     "lang": "es-MX",
     "ogTitle": "Página web para médicos | RAUVIA",
