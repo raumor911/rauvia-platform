@@ -490,3 +490,13 @@ Solo se actualiza la entrada rau004 de esa ruta; coincidía en main. Se comprob�
 Semánticos: 1 · Contenido: 1
 - rau004-main-baseline.json /pagina-web-para-medicos head (title/meta) y h1
 - rau004-main-baseline.json /pagina-web-para-medicos contenido
+
+## 2026-12-23 (2) · /pagina-web-para-medicos/
+Motivo: nuevo texto aprobado para el primer párrafo; el resto del cambio es el mismo. Solo se vuelve a actualizar la entrada rau004 de esa ruta.
+Semánticos: 0 · Contenido: 1
+- rau004-main-baseline.json /pagina-web-para-medicos contenido
+
+## 2026-12-23 (3) · /pagina-web-para-medicos/
+Motivo: og:title, og:description y datos estructurados alineados con el nuevo title y description (aprobado). Solo la entrada rau004 de esa ruta.
+Semánticos: 1 · Contenido: 0
+- rau004-main-baseline.json /pagina-web-para-medicos head (Open Graph, Twitter y JSON-LD)
