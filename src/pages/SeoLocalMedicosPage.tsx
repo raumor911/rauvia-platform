@@ -33,7 +33,7 @@ type ImageName = keyof typeof images;
 const faqs = [
   ['¿SEO local significa aparecer primero en Google?', 'No. El trabajo puede mejorar la claridad y consistencia de la información local, pero no controla el ranking ni garantiza una posición.'],
   ['¿Necesito una página web para trabajar SEO local?', 'No siempre. Si ya tienes sitio o perfiles, primero delimitamos qué se revisará. Si todavía no tienes una página y quieres crearla, revisa la ruta de página web para médicos; desarrollo y SEO local se cotizan como alcances distintos.'],
-  ['¿Esto incluye editar Google Maps?', 'La revisión de un perfil puede incluirse si se identifica y acuerda en el alcance. RAUVIA no debe prometer acceso, edición ni administración del perfil sin autorización y capacidad confirmadas.'],
+  ['¿Esto incluye editar Google Maps?', 'Sí, si lo apruebas y acordamos el alcance. Trabajamos tu perfil de Google con tu autorización; no accedemos a él sin ella.'],
   ['¿Esto sirve si atiendo en varios consultorios?', 'Puede revisarse la relación entre profesionales, ubicaciones, horarios y contacto. Antes se define qué sedes entran y quién valida sus datos.'],
   ['¿Esto sirve si ya tengo Doctoralia u otro perfil?', 'Puede revisarse cómo se relaciona un perfil público autorizado con tu sitio y otros activos incluidos. No implica alianza con el directorio, control sobre su contenido ni sustitución del perfil.'],
   ['¿Incluye contenido médico?', 'Puede organizar contenido informativo basado en datos que el profesional proporcione y valide. RAUVIA no inventa credenciales, tratamientos ni resultados clínicos.'],
@@ -48,7 +48,7 @@ const features = [
   [CalendarDays, 'Contacto y solicitud', 'Revisión de la ruta visible de teléfono, WhatsApp, formulario o agenda; sin enviar solicitudes ni probar recepción real sin autorización.'],
   [MessageCircle, 'Preguntas e información útil', 'Revisión de si la página responde preguntas prácticas de la práctica. No se redactan recomendaciones clínicas sin validación del profesional.'],
   [Network, 'Estructura SEO/GEO', 'Títulos, contenido visible, enlaces internos y relaciones entre profesional, especialidad, sede y contacto. No incluye una promesa de aparición o recomendación.'],
-  [ScanLine, 'Perfiles externos', 'Maps, directorios y perfiles solo cuando se identifiquen, autoricen y describan en el alcance. La revisión no significa que RAUVIA edite, gestione o sincronice esas plataformas.'],
+  [ScanLine, 'Perfiles externos', 'Maps, directorios y perfiles, cuando se identifiquen, autoricen y describan en el alcance. Con tu autorización, RAUVIA trabaja tu perfil de Google según lo acordado.'],
 ] as const;
 function CTA({ children = 'Consultar el alcance para mi presencia local', href = whatsapp, secondary = false }: { children?: React.ReactNode; href?: string; secondary?: boolean }) {
   const cls = `med-button${secondary ? ' med-button-secondary' : ''}`;

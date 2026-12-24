@@ -24,3 +24,9 @@ El `<span>` del H1 conserva el acento dorado que la página ya tenía.
 | JSON-LD `Service.description` | el mismo texto anterior | la description nueva |
 
 Sin cambios: URL, canonical, precios, FAQ, `Service.name`, diseño, enlaces y demás campos.
+
+## Ajustes por contradicción (aprobados después)
+| Dónde | Antes | Después |
+|---|---|---|
+| Componente «Perfiles externos» (`SeoLocalMedicosPage.tsx`) | Maps, directorios y perfiles solo cuando se identifiquen, autoricen y describan en el alcance. La revisión no significa que RAUVIA edite, gestione o sincronice esas plataformas. | Maps, directorios y perfiles, cuando se identifiquen, autoricen y describan en el alcance. Con tu autorización, RAUVIA trabaja tu perfil de Google según lo acordado. |
+| FAQ «¿Esto incluye editar Google Maps?», respuesta (página y JSON-LD FAQPage, `routeSeo.js`) | La revisión de un perfil puede incluirse si se identifica y acuerda en el alcance. RAUVIA no debe prometer acceso, edición ni administración del perfil sin autorización y capacidad confirmadas. | Sí, si lo apruebas y acordamos el alcance. Trabajamos tu perfil de Google con tu autorización; no accedemos a él sin ella. |

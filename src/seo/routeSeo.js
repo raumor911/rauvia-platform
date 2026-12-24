@@ -985,7 +985,7 @@ export const routeSeo = {
             "name": "¿Esto incluye editar Google Maps?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "La revisión de un perfil puede incluirse si se identifica y acuerda en el alcance. RAUVIA no debe prometer acceso, edición ni administración del perfil sin autorización y capacidad confirmadas."
+              "text": "Sí, si lo apruebas y acordamos el alcance. Trabajamos tu perfil de Google con tu autorización; no accedemos a él sin ella."
             }
           },
           {
