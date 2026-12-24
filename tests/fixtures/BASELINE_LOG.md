@@ -483,3 +483,20 @@ Semánticos: 1 · Contenido: 2
 - rau004-main-baseline.json /seo-ai head (title/meta)
 - rau004-main-baseline.json /seo-ai contenido
 - rau004-main-baseline.json /soluciones contenido
+
+## 2026-12-23 · /pagina-web-para-medicos/
+Motivo: title, meta description, H1 y primer párrafo (cambio aprobado; detalle en docs/cambios-seo/2026-12-23-pagina-web-para-medicos.md).
+Solo se actualiza la entrada rau004 de esa ruta; coincidía en main. Se comprobó contra producción que el resto del HTML de la página es idéntico.
+Semánticos: 1 · Contenido: 1
+- rau004-main-baseline.json /pagina-web-para-medicos head (title/meta) y h1
+- rau004-main-baseline.json /pagina-web-para-medicos contenido
+
+## 2026-12-23 (2) · /pagina-web-para-medicos/
+Motivo: nuevo texto aprobado para el primer párrafo; el resto del cambio es el mismo. Solo se vuelve a actualizar la entrada rau004 de esa ruta.
+Semánticos: 0 · Contenido: 1
+- rau004-main-baseline.json /pagina-web-para-medicos contenido
+
+## 2026-12-23 (3) · /pagina-web-para-medicos/
+Motivo: og:title, og:description y datos estructurados alineados con el nuevo title y description (aprobado). Solo la entrada rau004 de esa ruta.
+Semánticos: 1 · Contenido: 0
+- rau004-main-baseline.json /pagina-web-para-medicos head (Open Graph, Twitter y JSON-LD)
