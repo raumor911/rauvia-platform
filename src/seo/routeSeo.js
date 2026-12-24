@@ -928,12 +928,12 @@ export const routeSeo = {
     "imageAlt": "Collage de mockups para página web de médicos especialistas."
   },
   "/seo-local-para-medicos": {
-    "title": "SEO local para médicos | Revisa tu presencia local | RAUVIA",
-    "description": "SEO local para médicos y consultorios. Revisa si tu especialidad, ubicación y contacto coinciden entre tu sitio y tus perfiles públicos.",
+    "title": "SEO local para médicos: haz que te encuentren | RAUVIA",
+    "description": "Revisamos cómo aparece tu consultorio, te recomendamos mejoras y, si las apruebas, las aplicamos en tu sitio y perfil de Google.",
     "canonical": "https://rauvia.com.mx/seo-local-para-medicos/",
     "lang": "es-MX",
-    "ogTitle": "SEO local para médicos | RAUVIA",
-    "ogDescription": "SEO local para médicos y consultorios. Revisa si tu especialidad, ubicación y contacto coinciden entre tu sitio y tus perfiles públicos.",
+    "ogTitle": "SEO local para médicos: haz que te encuentren | RAUVIA",
+    "ogDescription": "Revisamos cómo aparece tu consultorio, te recomendamos mejoras y, si las apruebas, las aplicamos en tu sitio y perfil de Google.",
     "ogType": "website",
     "ogImage": "https://rauvia.com.mx/images/seo-local-medicos/mockup-seo-local-medico.webp",
     "robots": "index, follow",
@@ -943,8 +943,8 @@ export const routeSeo = {
         "@type": "WebPage",
         "@id": "https://rauvia.com.mx/seo-local-para-medicos/",
         "url": "https://rauvia.com.mx/seo-local-para-medicos/",
-        "name": "SEO local para médicos | Revisa tu presencia local | RAUVIA",
-        "description": "Revisa cómo se relacionan tu especialidad, ubicación, sitio y contacto. SEO local para médicos, especialistas y consultorios, con alcance definido según los activos de tu práctica.",
+        "name": "SEO local para médicos: haz que te encuentren | RAUVIA",
+        "description": "Revisamos cómo aparece tu consultorio, te recomendamos mejoras y, si las apruebas, las aplicamos en tu sitio y perfil de Google.",
         "inLanguage": "es-MX",
         "about": {
           "@id": "https://rauvia.com.mx/seo-local-para-medicos/#servicio"
@@ -955,7 +955,7 @@ export const routeSeo = {
         "@id": "https://rauvia.com.mx/seo-local-para-medicos/#servicio",
         "name": "SEO local para médicos",
         "serviceType": "Estructura y revisión de presencia digital local",
-        "description": "Revisa cómo se relacionan tu especialidad, ubicación, sitio y contacto. SEO local para médicos, especialistas y consultorios, con alcance definido según los activos de tu práctica.",
+        "description": "Revisamos cómo aparece tu consultorio, te recomendamos mejoras y, si las apruebas, las aplicamos en tu sitio y perfil de Google.",
         "provider": {
           "@id": "https://rauvia.com.mx/#organization"
         }

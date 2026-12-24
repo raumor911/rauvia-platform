@@ -483,3 +483,9 @@ Semánticos: 1 · Contenido: 2
 - rau004-main-baseline.json /seo-ai head (title/meta)
 - rau004-main-baseline.json /seo-ai contenido
 - rau004-main-baseline.json /soluciones contenido
+
+## 2026-12-23 (4) · /seo-local-para-medicos/
+Motivo: nuevo title, description, H1 y primer párrafo aprobados, con Open Graph, Twitter y datos estructurados alineados. Solo se actualiza la entrada rau004 de esa ruta; coincidía en main.
+Semánticos: 1 · Contenido: 1
+- rau004-main-baseline.json /seo-local-para-medicos head (title/meta, Open Graph, Twitter y JSON-LD) y h1
+- rau004-main-baseline.json /seo-local-para-medicos contenido
