@@ -24,6 +24,11 @@ const additionalReferences = [
   { id: 'acacia', name: 'Acacia', specialty: 'Salón de fiestas · Huixquilucan', url: 'https://acacia.rauviaweb.mx/', problem: 'Al planear una celebración, las personas necesitan conocer el espacio, las opciones disponibles y cómo iniciar una consulta.', solution: 'El frente comercial reúne celebraciones, galería, paquetes, ubicación y canales de contacto para facilitar la exploración del salón.', details: [['Contexto', 'Salón para celebraciones y reuniones.'], ['Estructura', 'Espacio, celebraciones, paquetes y galería.'], ['Siguiente paso', 'Consultar el evento y su disponibilidad.']] }
 ];
 
+// Enlaces internos adicionales por referencia (id), debajo del enlace al sitio.
+const moreLinks: Record<string, {label: string; to: string}> = {
+  galenus: {label: 'Cómo diseñamos páginas web para médicos', to: '/pagina-web-para-medicos/'},
+};
+
 function ReferenceSection({reference}: {reference: typeof additionalReferences[number]}) {
   return <section className="report-evidence-row pp-reference" aria-labelledby={`${reference.id}-title`}>
     <div>
@@ -33,6 +38,7 @@ function ReferenceSection({reference}: {reference: typeof additionalReferences[n
       <p>{reference.problem}</p>
       <p>{reference.solution}</p>
       <a className="pp-link" href={reference.url} target="_blank" rel="noopener noreferrer">Explorar el sitio de {reference.name} <ArrowRight aria-hidden="true" /></a>
+      {moreLinks[reference.id] && <p className="pp-more"><Link className="pp-link" to={moreLinks[reference.id].to}>{moreLinks[reference.id].label} <ArrowRight aria-hidden="true" /></Link></p>}
     </div>
     <div className="case-findings pp-reference-map">
       {reference.details.map(([label, detail]) => <div key={label}><span>{label}</span><p>{detail}</p></div>)}

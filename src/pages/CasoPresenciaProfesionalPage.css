@@ -20,6 +20,7 @@
 .pp-report .pp-reference p + p { margin-top:12px; }
 .pp-report .pp-specialty { color:var(--report-blue); font-weight:650; margin:12px 0; }
 .pp-report .pp-link { display:inline-flex; gap:8px; align-items:center; color:var(--report-blue); font-weight:650; margin-top:18px; }
+.pp-report .pp-more .pp-link { margin-top:10px; }
 .pp-report .pp-reference-map { align-self:center; }
 .pp-report .pp-reference-map > div { grid-template-columns:105px minmax(0,1fr); }
 .pp-report .pp-table-wrap { overflow-x:auto; margin-top:18px; }

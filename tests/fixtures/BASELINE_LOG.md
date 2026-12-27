@@ -525,3 +525,8 @@ Semánticos: 0 · Contenido: 1
 Motivo: nuevo párrafo y tabla «Qué hicimos y qué más puede llevar tu página» en el bloque de Galenus (aprobado). Head y H1 no cambian. Solo la entrada rau004 de esa ruta.
 Semánticos: 0 · Contenido: 1
 - rau004-main-baseline.json /pagina-web-para-medicos contenido
+
+## 2026-12-27 (4) · /casos/presencia-posicionamiento-profesional/
+Motivo: enlace interno «Cómo diseñamos páginas web para médicos» bajo el enlace al sitio de Galenus (aprobado). Head y H1 no cambian. Solo la entrada rau004 de esa ruta; /recursos ya fallaba en main y no se toca.
+Semánticos: 0 · Contenido: 1
+- rau004-main-baseline.json /casos/presencia-posicionamiento-profesional contenido

@@ -30,3 +30,25 @@ export function addContextualLink(slug: string, html: string) {
   const at = heading?.index ?? html.length;
   return html.slice(0, at) + sentence + html.slice(at);
 }
+
+// Frase aparte al final de «Siguiente paso». Mismo criterio: el contenido sigue en WordPress y aquí solo se
+// añade al HTML ya normalizado. Si el encabezado o su bloque cambian, no se añade nada.
+type ClosingLink = {lead: string; path: string; label: string; tail: string};
+
+export const CLOSING_LINKS: Record<string, ClosingLink> = {
+  'web-medica-presentacion-o-contacto': {
+    lead: 'Si todavía no tienes sitio, conoce el ',
+    path: '/pagina-web-para-medicos/', label: 'diseño de una página web para tu consulta', tail: '.',
+  },
+};
+
+export function addClosingLink(slug: string, html: string) {
+  const link = Object.hasOwn(CLOSING_LINKS, slug) ? CLOSING_LINKS[slug] : undefined;
+  if (!link || html.includes(`href="${link.path}"`)) return html;
+  const heading = [...html.matchAll(/<h2[^>]*>\s*([^<]*)/g)].find(match => match[1].trim() === 'Siguiente paso');
+  if (!heading || heading.index === undefined) return html;
+  const close = html.indexOf('</div>', heading.index);
+  if (close === -1) return html;
+  const sentence = `<p>${link.lead}<a href="${link.path}">${link.label}</a>${link.tail}</p>\n`;
+  return html.slice(0, close) + sentence + html.slice(close);
+}
