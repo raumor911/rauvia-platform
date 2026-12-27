@@ -188,7 +188,7 @@ export default function SitioWebComercialPymesPage() {
       {/* No solo una tarjeta */}
       <section className="r56-section r56-explanation py-24 px-4 bg-slate-50">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center wn-explain-grid">
             <div>
               <div>
                 <h2 className="text-3xl font-display text-rauvia-navy mb-6">
@@ -197,7 +197,7 @@ export default function SitioWebComercialPymesPage() {
                 <p className="text-lg text-slate-600 mb-8 leading-relaxed">
                   Para una PyME, una página web debería ayudar a responder preguntas muy concretas.
                 </p>
-                <ul className="space-y-4 mb-8">
+                <ul className="space-y-4 mb-8 wn-explain-list">
                   {[
                     "Qué hace tu empresa",
                     "Para quién es",
@@ -213,15 +213,15 @@ export default function SitioWebComercialPymesPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-lg text-slate-600 leading-relaxed mb-8">
+                <p className="text-lg text-slate-600 leading-relaxed mb-8 wn-explain-note">
                   Cuando eso no está claro, el cliente no necesariamente te dice "no". Muchas veces simplemente se queda en duda, se distrae o busca otra opción que sí le explicó mejor.
                 </p>
               </div>
             </div>
             <div>
               <div>
-                <div className="bg-white p-12 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center h-full">
-                  <Search aria-hidden="true" className="w-16 h-16 text-rauvia-accent mb-6 opacity-80" />
+                <div className="bg-white p-12 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center h-full wn-explain-card">
+                  <Search aria-hidden="true" className="w-16 h-16 text-rauvia-accent mb-6 opacity-80 wn-explain-icon" />
                   <p className="text-3xl font-display text-rauvia-navy leading-tight">
                     "No es falta de interés. Es falta de claridad."
                   </p>
