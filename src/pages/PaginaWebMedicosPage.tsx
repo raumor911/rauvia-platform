@@ -66,6 +66,18 @@ const features = [
   [Network, 'Estructura SEO/GEO'], [MonitorSmartphone, 'Diseño adaptable'],
   [ChartNoAxesCombined, 'Medición acordada'],
 ] as const;
+const exampleRows = [
+  ['Especialidades y servicios', 'Sí', 'Sí'],
+  ['Ubicación, mapa y horarios', 'Sí', 'Sí'],
+  ['WhatsApp y llamada', 'Sí', 'Sí'],
+  ['Preguntas antes de la visita', 'Sí', 'Sí'],
+  ['Filosofía de atención', 'Sí', 'Sí'],
+  ['Diseño para teléfono', 'Sí', 'Sí'],
+  ['Perfil, formación y trayectoria', 'No', 'Según alcance'],
+  ['Solicitud de cita o formulario', 'No', 'Según alcance'],
+  ['Varias sedes', 'No', 'Según alcance'],
+  ['Artículos o contenido médico', 'No', 'Según alcance'],
+] as const;
 const solutions = [
   { icon: LayoutTemplate, title: 'Necesito crear una página', text: 'Para presentar una práctica profesional en un lugar propio y fácil de compartir.', cta: 'Ver página web gratuita para médicos', href: freePath, label: 'Primera presencia' },
   { icon: Stethoscope, title: 'Quiero presentar mejor mi práctica', text: 'Para explicar especialidad, trayectoria, ubicación y contacto con el nivel de detalle que necesitas.', cta: 'Ver página para médicos especialistas', href: '/pagina-web-para-medicos-especialistas/', label: 'Página profesional' },
@@ -119,13 +131,20 @@ export default function PaginaWebMedicosPage() {
       </div>
       <div className="med-container hub-signals" aria-label="Elementos de una presencia médica">Especialidad <span>·</span> Ubicación <span>·</span> Perfil profesional <span>·</span> Contacto <span>·</span> Agenda</div>
     </section>
-    <section className="med-section hub-example" aria-labelledby="hub-example-title"><div className="med-container hub-example-grid">
-      <div className="hub-example-copy">
-        <h2 id="hub-example-title">Un ejemplo real: Consultorio Médico Galenus</h2>
-        <p>Galenus atiende en Cumbria, Cuautitlán Izcalli. Creamos su página para que sus pacientes conozcan sus especialidades, sepan dónde y cuándo atiende, y puedan agendar por WhatsApp o llamada.</p>
-        <a className="med-text-link" href="https://galenusconsultorio.rauviaweb.mx/" target="_blank" rel="noopener" aria-label="Ver la página de Galenus (abre en otra pestaña)">Ver la página de Galenus <ArrowRight size={16} aria-hidden="true" /></a>
+    <section className="med-section hub-example" aria-labelledby="hub-example-title"><div className="med-container">
+      <div className="hub-example-grid">
+        <div className="hub-example-copy">
+          <h2 id="hub-example-title">Un ejemplo real: Consultorio Médico Galenus</h2>
+          <p>Galenus atiende en Cumbria, Cuautitlán Izcalli. Organizamos en una sola página lo que un paciente necesita saber antes de ir: qué atienden, dónde están, en qué horario y cómo agendar.</p>
+          <a className="med-text-link" href="https://galenusconsultorio.rauviaweb.mx/" target="_blank" rel="noopener" aria-label="Ver la página de Galenus (abre en otra pestaña)">Ver la página de Galenus <ArrowRight size={16} aria-hidden="true" /></a>
+        </div>
+        <img className="hub-example-img" src="/images/pagina-web-medicos/galenus-movil.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Página web del Consultorio Médico Galenus en teléfono" />
       </div>
-      <img className="hub-example-img" src="/images/pagina-web-medicos/galenus-movil.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Página web del Consultorio Médico Galenus en teléfono" />
+      <table className="hub-example-table">
+        <caption>Qué hicimos y qué más puede llevar tu página</caption>
+        <thead><tr><th scope="col">Elemento</th><th scope="col">Galenus</th><th scope="col">Tu página</th></tr></thead>
+        <tbody>{exampleRows.map(([item, galenus, yours]) => <tr key={item}><th scope="row">{item}</th><td>{galenus}</td><td>{yours}</td></tr>)}</tbody>
+      </table>
     </div></section>
     <section className="med-container hub-intro" aria-label="Necesidad y contexto de la práctica"><h2 className="hub-intro-title">Tu información profesional puede aparecer en varios lugares</h2><p>Tu perfil de Google, un directorio, la página de un hospital y tus redes pueden mostrar distintas partes de tu práctica. Una <strong>página web para médicos</strong> propia permite reunir la información profesional que tú validas y enlazarla con las formas de contacto que utilizas.</p><p>Tener una ficha en Google o aparecer en un hospital no significa que necesites otra página. La pregunta es si hoy puedes presentar tu práctica con claridad y dirigir a quien te busca al siguiente paso que corresponde.</p></section>
     <section className="med-section med-container">
