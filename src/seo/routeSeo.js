@@ -277,12 +277,12 @@ export const routeSeo = {
     ]
   },
   "/sitio-web-comercial-para-pymes": {
-    "title": "Sitio web comercial para PyMES | RAUVIA",
-    "description": "Sitios web comerciales para PyMEs que necesitan ordenar su oferta, mostrar evidencia y aclarar el siguiente paso para sus clientes.",
+    "title": "Diseño de páginas web para negocios y empresas en CDMX",
+    "description": "Diseño de páginas web para negocios y empresas en CDMX. Explica qué vendes y facilita que te contacten. Desde $6,900 MXN + IVA.",
     "canonical": "https://rauvia.com.mx/sitio-web-comercial-para-pymes/",
     "lang": "es-MX",
-    "ogTitle": "Sitio web comercial para PyMES | RAUVIA",
-    "ogDescription": "Sitios web comerciales para PyMEs que necesitan ordenar su oferta, mostrar evidencia y aclarar el siguiente paso para sus clientes.",
+    "ogTitle": "Diseño de páginas web para negocios y empresas en CDMX",
+    "ogDescription": "Diseño de páginas web para negocios y empresas en CDMX. Explica qué vendes y facilita que te contacten. Desde $6,900 MXN + IVA.",
     "ogType": "website",
     "ogImage": "https://rauvia.com.mx/media/og-image.jpg",
     "robots": "index, follow",
@@ -292,8 +292,8 @@ export const routeSeo = {
         "@type": "WebPage",
         "@id": "https://rauvia.com.mx/sitio-web-comercial-para-pymes/#webpage",
         "url": "https://rauvia.com.mx/sitio-web-comercial-para-pymes/",
-        "name": "Sitio web comercial para PyMES | RAUVIA",
-        "description": "RAUVIA diseña sitios web comerciales para PyMES que necesitan ordenar su oferta, explicar sus servicios, mostrar evidencia y convertir visitas en conversaciones reales.",
+        "name": "Diseño de páginas web para negocios y empresas en CDMX",
+        "description": "Diseño de páginas web para negocios y empresas en CDMX. Explica qué vendes y facilita que te contacten. Desde $6,900 MXN + IVA.",
         "isPartOf": {
           "@id": "https://rauvia.com.mx/#website"
         }
@@ -301,11 +301,11 @@ export const routeSeo = {
       {
         "@type": "Service",
         "@id": "https://rauvia.com.mx/sitio-web-comercial-para-pymes/#service",
-        "name": "Sitio web comercial para PyMES",
+        "name": "Diseño de página web para negocios",
         "provider": {
           "@id": "https://rauvia.com.mx/#organization"
         },
-        "description": "RAUVIA construye sitios web comerciales pensados para explicar mejor una oferta, ordenar servicios y generar conversaciones con prospectos."
+        "description": "Diseño de páginas web para negocios y empresas: presentación clara de la oferta, evidencia visible y contacto."
       },
       {
         "@type": "BreadcrumbList",
@@ -320,7 +320,7 @@ export const routeSeo = {
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Sitio web comercial para PyMES",
+            "name": "Página web para negocios",
             "item": "https://rauvia.com.mx/sitio-web-comercial-para-pymes/"
           }
         ]
@@ -331,10 +331,26 @@ export const routeSeo = {
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "¿Cuánto cuesta una página web para mi negocio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde $6,900 MXN + IVA por una página. Lo adicional se cotiza aparte, después de revisar el alcance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuántas páginas incluye?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Una, con varias secciones que se recorren de arriba abajo. Si necesitas más, se cotizan aparte."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "¿RAUVIA hace páginas web?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí, pero no como un servicio aislado de diseño. RAUVIA construye sitios web comerciales pensados para explicar mejor una oferta, ordenar servicios y generar conversaciones con prospectos."
+              "text": "Sí. Diseñamos páginas web para negocios y empresas, pensadas para explicar mejor tu oferta, ordenar tus servicios y facilitar que te contacten."
             }
           },
           {
@@ -363,7 +379,7 @@ export const routeSeo = {
           },
           {
             "@type": "Question",
-            "name": "¿Esto sirve para empresas B2B?",
+            "name": "¿Sirve si vendo a otras empresas?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Sí. Es especialmente útil para empresas que venden servicios, soluciones técnicas, proyectos, infraestructura, consultoría o productos que requieren explicación."
@@ -374,7 +390,7 @@ export const routeSeo = {
             "name": "¿Incluye SEO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Incluye una base SEO y GEO: estructura clara, títulos, contenido por intención, preguntas frecuentes y enlaces internos. Si después se quiere crecer en posicionamiento, se pueden crear páginas adicionales por intención de búsqueda."
+              "text": "Incluye una base SEO y GEO: estructura clara, títulos, contenido por intención, preguntas frecuentes y enlaces internos. Si después se quiere crecer en posicionamiento, se pueden crear páginas adicionales por intención de búsqueda. No garantiza posiciones."
             }
           },
           {

@@ -53,7 +53,7 @@ export default function SitioWebServiciosEspecializadosPage() {
                     Ver paquetes de Frente Comercial
                   </Link>
                 </div>
-                <p className="text-slate-600 mt-6 leading-relaxed">Para definir el alcance, comparte qué servicios vendes, en qué zona atiendes y si ya tienes sitio. Si vendes principalmente tu experiencia personal, revisa la <Link className="underline" to="/pagina-comercial-servicios-profesionales/">página comercial para profesionistas</Link>.</p>
+                <p className="text-slate-600 mt-6 leading-relaxed">Para definir el alcance, comparte qué servicios vendes, en qué zona atiendes y si ya tienes sitio. Si vendes principalmente tu experiencia personal, revisa la <Link className="underline" to="/pagina-comercial-servicios-profesionales/">página comercial para profesionistas</Link>. Si buscas una opción general, revisa la <Link className="underline" to="/sitio-web-comercial-para-pymes/">página web para negocios y empresas</Link>.</p>
               </div>
             </div>
             <div className="lg:pl-8">

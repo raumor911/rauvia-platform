@@ -9,7 +9,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const fmt=n=>n.toLocaleString('en-US');
 // Producto → archivos que muestran ese precio al público.
 const SOURCES={
- 'frente-comercial-esencial':['src/pages/FrenteComercialPage.tsx'],
+ 'frente-comercial-esencial':['src/pages/FrenteComercialPage.tsx','src/pages/SitioWebComercialPymesPage.tsx'],
  'frente-comercial-pro':['src/pages/FrenteComercialPage.tsx'],
  'frente-comercial-portafolio':['src/pages/FrenteComercialPage.tsx'],
  'presencia-medica-rauvia':['src/pages/PaginaWebGratisMedicosPage.tsx'],
@@ -43,7 +43,7 @@ test('IVA, tipos de precio y total de la implementación son coherentes',()=>{
 test('canónicas existen en routeSeo y las páginas sin precio no publican ninguno',()=>{
   const canon=new Set(Object.values(routeSeo).map(r=>r.canonical));
   for(const u of [...prices.map(p=>p.canonical),...noPublishedPrice.map(p=>p.canonical)])assert.ok(canon.has(u),u);
-  const pages=['src/pages/PaginaWebMedicosEspecialistasPage.tsx','src/pages/PaginaWebConsultorioMedicoPage.tsx','src/pages/PaginaWebMedicosAgendaWhatsappPage.tsx','src/pages/PaginaComercialServiciosProfesionalesPage.tsx','src/pages/SitioWebComercialPymesPage.tsx','src/pages/SitioWebServiciosEspecializadosPage.tsx','src/pages/RauviaWebPage.tsx'];
+  const pages=['src/pages/PaginaWebMedicosEspecialistasPage.tsx','src/pages/PaginaWebConsultorioMedicoPage.tsx','src/pages/PaginaWebMedicosAgendaWhatsappPage.tsx','src/pages/PaginaComercialServiciosProfesionalesPage.tsx','src/pages/SitioWebServiciosEspecializadosPage.tsx','src/pages/RauviaWebPage.tsx'];
   for(const f of pages)assert.doesNotMatch(read(f),/\$\s?\d[\d,]*\s?(MXN|\+)|\d[\d,]{3,}\s?MXN/,f+' publica un precio que el catálogo declara inexistente');
 });
 

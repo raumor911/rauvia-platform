@@ -36,7 +36,6 @@ export const noPublishedPrice=[
  {name:'Página web para consultorio médico',canonical:BASE+'/pagina-web-para-consultorio-medico/',note:'La página indica que los proyectos se cotizan según alcance.'},
  {name:'Agenda y WhatsApp para médicos',canonical:BASE+'/pagina-web-medicos-agenda-whatsapp/'},
  {name:'Página comercial para servicios profesionales',canonical:BASE+'/pagina-comercial-servicios-profesionales/'},
- {name:'Sitio web comercial para PyMEs',canonical:BASE+'/sitio-web-comercial-para-pymes/'},
  {name:'Sitio web para servicios especializados',canonical:BASE+'/sitio-web-servicios-especializados/'},
  {name:'RAUVIAWEB',canonical:BASE+'/rauviaweb/'},
  {name:'Soluciones, AETHRYON y Ruta 90',canonical:BASE+'/soluciones/'}
