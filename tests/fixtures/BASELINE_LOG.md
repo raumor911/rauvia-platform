@@ -520,3 +520,8 @@ Semánticos: 0 · Contenido: 1
 Motivo: el enlace de la tarjeta «Páginas para médicos» hacia /pagina-web-para-medicos/ ahora dice «Diseño de páginas web para médicos» (aprobado). Solo la entrada rau004 de esa ruta.
 Semánticos: 0 · Contenido: 1
 - rau004-main-baseline.json /soluciones contenido
+
+## 2026-12-27 (3) · /pagina-web-para-medicos/
+Motivo: nuevo párrafo y tabla «Qué hicimos y qué más puede llevar tu página» en el bloque de Galenus (aprobado). Head y H1 no cambian. Solo la entrada rau004 de esa ruta.
+Semánticos: 0 · Contenido: 1
+- rau004-main-baseline.json /pagina-web-para-medicos contenido
