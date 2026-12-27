@@ -831,7 +831,7 @@
     {
       "id": "asset:sitio-web-comercial-pymes",
       "type": "Asset",
-      "label": "Sitio web comercial para PyMES | RAUVIA",
+      "label": "Diseño de páginas web para negocios y empresas en CDMX",
       "description": "Página existente que explica sitio web comercial pymes; la URL procede del registro canónico vigente.",
       "rationale": "Página existente que explica sitio web comercial pymes; la URL procede del registro canónico vigente.",
       "status": "canonical",
@@ -8495,9 +8495,9 @@
     {
       "id": "source:sitio-web-comercial-pymes",
       "type": "Source",
-      "label": "Publicación institucional: Sitio web comercial para PyMES | RAUVIA",
-      "description": "Referencia editorial pública de Sitio web comercial para PyMES | RAUVIA; no constituye validación independiente.",
-      "rationale": "Referencia editorial pública de Sitio web comercial para PyMES | RAUVIA; no constituye validación independiente.",
+      "label": "Publicación institucional: Diseño de páginas web para negocios y empresas en CDMX",
+      "description": "Referencia editorial pública de Diseño de páginas web para negocios y empresas en CDMX; no constituye validación independiente.",
+      "rationale": "Referencia editorial pública de Diseño de páginas web para negocios y empresas en CDMX; no constituye validación independiente.",
       "status": "supported",
       "evidenceState": "editorial",
       "visibility": "public",

@@ -13,6 +13,7 @@ export default function HomeDoorsSection() {
             <p className="rv-hero-card-description">Organiza servicios, evidencia y siguiente paso en un activo comercial digital claro y fácil de compartir.</p>
             <div className="rv-hero-price"><span>Desde $6,900 MXN + IVA</span></div>
             <Link to="/frente-comercial/" className="rv-hero-primary flex">Conocer Frente Comercial<ArrowRight aria-hidden="true" size={18} /></Link>
+            <Link to="/sitio-web-comercial-para-pymes/" className="rv-door-textlink">¿Buscas una página web para tu negocio?</Link>
           </div>
           <div className="rv-hero-card">
             <p className="rv-hero-card-label">SEO · GEO · AEO</p>
