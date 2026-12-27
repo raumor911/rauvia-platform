@@ -165,9 +165,9 @@
 .lf-frente .rv-not-note { max-width: 42rem; margin: 0 auto; padding: 1rem 1.5rem; text-align: center; font-weight: 700; color: #0A2540; border-top: 2px solid #E6A300; background: rgba(255, 255, 255, .6); border-radius: 0 0 12px 12px; }
 
 /* ── Secciones de apoyo: eyebrow, títulos y piezas ── */
-.lf-frente .rv-s-eyebrow { display: block; text-align: center; margin-bottom: .75rem; font-size: .72rem; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: #B7791F; }
-.lf-frente .rv-s-eyebrow.rv-left, .lf-frente .rv-s-title.rv-left { text-align: left; }
-.lf-frente .rv-s-title { margin: 0 0 3rem; text-align: center; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.15; color: #0A2540; }
+:is(.lf-frente, .r56-pymes) .rv-s-eyebrow { display: block; text-align: center; margin-bottom: .75rem; font-size: .72rem; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: #B7791F; }
+:is(.lf-frente, .r56-pymes) .rv-s-eyebrow.rv-left, :is(.lf-frente, .r56-pymes) .rv-s-title.rv-left { text-align: left; }
+:is(.lf-frente, .r56-pymes) .rv-s-title { margin: 0 0 3rem; text-align: center; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.15; color: #0A2540; }
 .lf-frente .rv-s-title-lg { font-size: clamp(2rem, 4.6vw, 3.25rem); margin-bottom: 1.5rem; }
 .lf-frente .rv-s-hl { background: linear-gradient(transparent 68%, rgba(255, 215, 102, .65) 68%); padding: 0 .1em; }
 .lf-frente .rv-s-lead { max-width: 46rem; margin: 0 auto 2.5rem; font-size: 1.15rem; line-height: 1.75; color: #475569; text-align: center; }
@@ -209,25 +209,25 @@
 .lf-frente .rv-ba-arrow { align-self: center; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #0A2540; background: linear-gradient(135deg, #FFD766, #E6A300); box-shadow: 0 12px 26px -10px rgba(230, 163, 0, .8); }
 
 /* FAQ */
-.lf-frente .rv-faq-wrap { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3.5rem; align-items: start; }
-.lf-frente .rv-faq-side { position: sticky; top: 7rem; }
-.lf-frente .rv-faq-side .rv-s-eyebrow { text-align: left; }
-.lf-frente .rv-faq-side .rv-s-title { margin-bottom: 1rem; }
-.lf-frente .rv-faq-note { margin: 0 0 1.75rem; font-size: 1.02rem; line-height: 1.65; color: #475569; }
-.lf-frente .rv-faq-cta { max-width: 20rem; }
-.lf-frente .rv-faq-list { display: flex; flex-direction: column; gap: .85rem; }
-.lf-frente .rv-faq { position: relative; border-radius: 16px; background: #f6f9fc; border: 1px solid rgba(30, 74, 116, .14); overflow: hidden; transition: background .3s, box-shadow .3s, border-color .3s; }
-.lf-frente .rv-faq::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #FFD766, #E6A300); opacity: 0; transition: opacity .3s; }
-.lf-frente .rv-faq:hover { border-color: rgba(230, 163, 0, .45); }
-.lf-frente .rv-faq[open] { background: #fff; border-color: rgba(230, 163, 0, .55); box-shadow: 0 24px 40px -28px rgba(10, 37, 64, .5); }
-.lf-frente .rv-faq[open]::before { opacity: 1; }
-.lf-frente .rv-faq summary { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; cursor: pointer; list-style: none; }
-.lf-frente .rv-faq summary::-webkit-details-marker { display: none; }
-.lf-frente .rv-faq-n { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: #B7791F; }
-.lf-frente .rv-faq-q { flex: 1; font-size: 1.05rem; font-weight: 700; color: #0A2540; }
-.lf-frente .rv-faq-chev { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #0A2540; background: rgba(10, 37, 64, .06); transition: transform .35s, background .3s; }
-.lf-frente .rv-faq[open] .rv-faq-chev { transform: rotate(180deg); background: linear-gradient(135deg, #FFD766, #E6A300); }
-.lf-frente .rv-faq-a { padding: 0 1.4rem 1.4rem 3.4rem; font-size: 1rem; line-height: 1.7; color: #475569; animation: rvFaqIn .4s ease; }
+:is(.lf-frente, .r56-pymes) .rv-faq-wrap { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3.5rem; align-items: start; }
+:is(.lf-frente, .r56-pymes) .rv-faq-side { position: sticky; top: 7rem; }
+:is(.lf-frente, .r56-pymes) .rv-faq-side .rv-s-eyebrow { text-align: left; }
+:is(.lf-frente, .r56-pymes) .rv-faq-side .rv-s-title { margin-bottom: 1rem; }
+:is(.lf-frente, .r56-pymes) .rv-faq-note { margin: 0 0 1.75rem; font-size: 1.02rem; line-height: 1.65; color: #475569; }
+:is(.lf-frente, .r56-pymes) .rv-faq-cta { max-width: 20rem; }
+:is(.lf-frente, .r56-pymes) .rv-faq-list { display: flex; flex-direction: column; gap: .85rem; }
+:is(.lf-frente, .r56-pymes) .rv-faq { position: relative; border-radius: 16px; background: #f6f9fc; border: 1px solid rgba(30, 74, 116, .14); overflow: hidden; transition: background .3s, box-shadow .3s, border-color .3s; }
+:is(.lf-frente, .r56-pymes) .rv-faq::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #FFD766, #E6A300); opacity: 0; transition: opacity .3s; }
+:is(.lf-frente, .r56-pymes) .rv-faq:hover { border-color: rgba(230, 163, 0, .45); }
+:is(.lf-frente, .r56-pymes) .rv-faq[open] { background: #fff; border-color: rgba(230, 163, 0, .55); box-shadow: 0 24px 40px -28px rgba(10, 37, 64, .5); }
+:is(.lf-frente, .r56-pymes) .rv-faq[open]::before { opacity: 1; }
+:is(.lf-frente, .r56-pymes) .rv-faq summary { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; cursor: pointer; list-style: none; }
+:is(.lf-frente, .r56-pymes) .rv-faq summary::-webkit-details-marker { display: none; }
+:is(.lf-frente, .r56-pymes) .rv-faq-n { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: #B7791F; }
+:is(.lf-frente, .r56-pymes) .rv-faq-q { flex: 1; font-size: 1.05rem; font-weight: 700; color: #0A2540; }
+:is(.lf-frente, .r56-pymes) .rv-faq-chev { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #0A2540; background: rgba(10, 37, 64, .06); transition: transform .35s, background .3s; }
+:is(.lf-frente, .r56-pymes) .rv-faq[open] .rv-faq-chev { transform: rotate(180deg); background: linear-gradient(135deg, #FFD766, #E6A300); }
+:is(.lf-frente, .r56-pymes) .rv-faq-a { padding: 0 1.4rem 1.4rem 3.4rem; font-size: 1rem; line-height: 1.7; color: #475569; animation: rvFaqIn .4s ease; }
 @keyframes rvFaqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* rutas */
@@ -243,8 +243,8 @@
   .lf-frente .rv-sym, .lf-frente .rv-routes { grid-template-columns: 1fr; }
   .lf-frente .rv-ba { grid-template-columns: 1fr; }
   .lf-frente .rv-ba-arrow { transform: rotate(90deg); margin: 0 auto; }
-  .lf-frente .rv-faq-wrap { grid-template-columns: 1fr; gap: 2rem; }
-  .lf-frente .rv-faq-side { position: static; }
+  :is(.lf-frente, .r56-pymes) .rv-faq-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  :is(.lf-frente, .r56-pymes) .rv-faq-side { position: static; }
   .lf-frente .rv-quote { padding: 2.25rem 1.5rem 1.75rem 2rem; }
-  .lf-frente .rv-faq-a { padding-left: 1.4rem; }
+  :is(.lf-frente, .r56-pymes) .rv-faq-a { padding-left: 1.4rem; }
 }

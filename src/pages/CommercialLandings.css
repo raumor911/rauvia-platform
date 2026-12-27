@@ -62,7 +62,6 @@
 .r56-symptoms .h-full{background:white;padding:25px;border:1px solid #dbe3e9;border-radius:8px;box-shadow:none}
 .r56-symptoms svg{width:20px;height:20px;color:#4a6982}
 .r56-symptoms .bg-rauvia-navy\/5{background:transparent;border:0;border-left:2px solid #94702c;border-radius:0;text-align:left;padding:10px 0 10px 24px;margin-top:12px}
-.r56-includes .bg-rauvia-navy\/5{background:transparent;border:0;border-left:2px solid #94702c;border-radius:0;text-align:left;padding:10px 0 10px 24px;margin-top:48px}
 .r56-explanation{background:#fff}
 .r56-explanation .italic{font-style:normal;color:#0a2540}
 .r56-authority{background:#0a2540;color:#e0eaf1}
@@ -112,3 +111,23 @@
 .r56-hero-context{display:grid;gap:20px;border-top:1px solid #d4dfe7;margin-top:40px;padding-top:30px}
 .r56-hero-context p{margin:0;max-width:none}
 @media(min-width:1024px){.r56-hero-context{grid-template-columns:1.25fr 1fr;column-gap:72px;margin-top:52px}.r56-hero-context>p:first-child{grid-row:span 2}}
+
+/* ---- /sitio-web-comercial-para-pymes/ — cambios visuales V-1 a V-6 (solo bajo .r56-pymes) ---- */
+/* V-1 botón de WhatsApp de las preguntas frecuentes */
+.r56-pymes .wn-faq-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border-radius:8px;background:#0A2540;color:#fff;font-weight:600;font-size:.94rem;transition:background .18s ease}
+.r56-pymes .wn-faq-cta:hover{background:#1e4a74}
+/* V-2 «Artículos relacionados» alineada con las demás secciones */
+.r56-pymes .r56-reading>.max-w-4xl{max-width:1160px;margin-inline:auto}
+/* V-3 cinco tarjetas sin hueco: 3 arriba y 2 abajo */
+@media(min-width:768px) and (max-width:1023px){.r56-pymes .wn-five>:last-child{grid-column:1/-1}}
+@media(min-width:1024px){.r56-pymes .wn-five{grid-template-columns:repeat(6,minmax(0,1fr))}.r56-pymes .wn-five>*{grid-column:span 2}.r56-pymes .wn-five>:nth-child(n+4){grid-column:span 3}}
+/* V-5 precio destacado */
+.r56-pymes .wn-price{display:grid;gap:20px;margin-top:40px;padding:28px;border-radius:12px;background:#0A2540;border-top:3px solid #E6A300}
+.r56-pymes .wn-price p{margin:0}
+.r56-pymes .wn-price-amount{font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:700;line-height:1.2;color:#FFD766}
+.r56-pymes .wn-price-amount span{display:block;margin-top:4px;font-size:1.05rem;font-weight:500;color:#fff}
+.r56-pymes .wn-price-scope{color:#d9e4ed;font-size:1rem;line-height:1.65}
+.r56-pymes .wn-price-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 24px;border-radius:8px;background:linear-gradient(135deg,#FFD766,#E6A300);color:#0A2540;font-weight:700}
+@media(min-width:1024px){.r56-pymes .wn-price{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px;padding:36px}.r56-pymes .wn-price-amount{white-space:nowrap}}
+/* V-6 «tiene sentido si / no es para ti si» equilibrado */
+@media(min-width:1024px){.r56-pymes .r56-fit .grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px}.r56-pymes .r56-fit ul{display:grid;grid-template-columns:1fr 1fr;gap:16px}.r56-pymes .r56-fit ul>li{margin:0}.r56-pymes .r56-fit ul>li:last-child{grid-column:1/-1}}

@@ -7,11 +7,52 @@ import '../styles/landingFx.css';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, CheckCircle2, XCircle, Layout, MessageCircle, 
-  Search, Target, Filter, TrendingUp, HelpCircle, FileText
+  Search, Target, Filter, TrendingUp, HelpCircle, FileText, ChevronDown
 } from 'lucide-react';
+import WhatsAppCTA from '../components/WhatsAppCTA';
 import './CommercialLandings.css';
 
 const waLink = "https://wa.me/525586494076?text=Hola%20RAUVIA%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.%20Mi%20giro%20es%3A";
+const waFaqLink = "https://wa.me/525586494076?text=" + encodeURIComponent("Hola RAUVIA, tengo una pregunta sobre la página web para mi negocio.");
+
+const faqs = [
+  {
+    q: "¿Cuánto cuesta una página web para mi negocio?",
+    a: "Desde $6,900 MXN + IVA por una página. Lo adicional se cotiza aparte, después de revisar el alcance."
+  },
+  {
+    q: "¿Cuántas páginas incluye?",
+    a: "Una, con varias secciones que se recorren de arriba abajo. Si necesitas más, se cotizan aparte."
+  },
+  {
+    q: "¿RAUVIA hace páginas web?",
+    a: "Sí. Diseñamos páginas web para negocios y empresas, pensadas para explicar mejor tu oferta, ordenar tus servicios y facilitar que te contacten."
+  },
+  {
+    q: "¿Esto es lo mismo que una landing page?",
+    a: "Puede parecerse, pero no siempre es lo mismo. Una landing normalmente se enfoca en una campaña o una oferta puntual. Un sitio web comercial funciona como la base de presentación de tu empresa."
+  },
+  {
+    q: "¿Necesito tener todo claro antes de empezar?",
+    a: "No necesariamente. Parte del trabajo consiste en ayudarte a ordenar lo que vendes, cómo lo explicas y qué debe entender el cliente antes de contactarte."
+  },
+  {
+    q: "¿Esto sirve si vendo por WhatsApp?",
+    a: "Sí. Uno de los objetivos es que WhatsApp no tenga que cargar con toda la explicación. El sitio debe preparar mejor al cliente antes de iniciar la conversación."
+  },
+  {
+    q: "¿Sirve si vendo a otras empresas?",
+    a: "Sí. Es especialmente útil para empresas que venden servicios, soluciones técnicas, proyectos, infraestructura, consultoría o productos que requieren explicación."
+  },
+  {
+    q: "¿Incluye SEO?",
+    a: "Incluye una base SEO y GEO: estructura clara, títulos, contenido por intención, preguntas frecuentes y enlaces internos. Si después se quiere crecer en posicionamiento, se pueden crear páginas adicionales por intención de búsqueda. No garantiza posiciones."
+  },
+  {
+    q: "¿Qué pasa si mi empresa todavía no tiene una oferta bien ordenada?",
+    a: "Entonces puede ser buen momento para empezar. Si hay valor real, experiencia o capacidad, RAUVIA puede ayudarte a convertir eso en una presentación comercial más clara."
+  },
+];
 
 export default function SitioWebComercialPymesPage() {
   const root = useRef<HTMLElement>(null);
@@ -117,7 +158,7 @@ export default function SitioWebComercialPymesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 wn-five">
             {[
               "Te escriben por WhatsApp, pero muchas conversaciones se enfrían.",
               "Mandas información o cotizaciones, pero no siempre queda claro qué sigue.",
@@ -301,32 +342,37 @@ export default function SitioWebComercialPymesPage() {
             </h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 wn-five">
             {[
               {
+                icon: Target,
                 title: "Claridad de oferta",
                 desc: "Organizamos qué vendes, para quién es, qué problema resuelve y cómo debe entenderlo un cliente nuevo."
               },
               {
+                icon: Layout,
                 title: "Estructura comercial",
                 desc: "Diseñamos una ruta para que el visitante no se pierda: problema, solución, evidencia y siguiente paso."
               },
               {
+                icon: MessageCircle,
                 title: "Mensajes pensados para el cliente",
                 desc: "No escribimos pensando sólo en lo que la empresa quiere decir. Escribimos pensando en lo que el cliente necesita entender para animarse a preguntar."
               },
               {
+                icon: FileText,
                 title: "Todo en una sola página",
                 desc: "Inicio, servicios, evidencia, preguntas frecuentes y contacto por WhatsApp, en secciones que se recorren de arriba abajo."
               },
               {
+                icon: Search,
                 title: "Base SEO y GEO",
                 desc: "Títulos, estructura, preguntas frecuentes y enlaces claros para que buscadores y modelos de IA entiendan mejor la página. No garantiza posiciones."
               }
             ].map((feature, idx) => (
               <div key={idx}>
                 <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 h-full hover:shadow-md transition-shadow">
-                  <Layout aria-hidden="true" className="w-8 h-8 text-rauvia-accent mb-6" />
+                  <feature.icon aria-hidden="true" className="w-8 h-8 text-rauvia-accent mb-6" />
                   <h3 className="text-xl font-bold text-rauvia-navy mb-4">{feature.title}</h3>
                   <p className="text-slate-600 leading-relaxed">{feature.desc}</p>
                 </div>
@@ -334,12 +380,10 @@ export default function SitioWebComercialPymesPage() {
             ))}
           </div>
 
-          <div>
-            <div className="bg-rauvia-navy/5 border border-rauvia-navy/10 p-8 rounded-xl text-center max-w-4xl mx-auto mt-12">
-              <p className="text-xl font-medium text-rauvia-navy">
-                Desde $6,900 MXN + IVA por una página, con publicación y una ronda de ajustes. Páginas adicionales, fotografía, marca o textos creados desde cero se cotizan aparte.
-              </p>
-            </div>
+          <div className="wn-price">
+            <p className="wn-price-amount">Desde $6,900 MXN + IVA <span>por una página</span></p>
+            <p className="wn-price-scope">Con publicación y una ronda de ajustes. Páginas adicionales, fotografía, marca o textos creados desde cero se cotizan aparte.</p>
+            <a href={waLink} target="_blank" rel="noopener noreferrer" className="wn-price-cta">Quiero mi página web <ArrowRight aria-hidden="true" className="w-4 h-4" /></a>
           </div>
         </div>
       </section>
@@ -526,60 +570,26 @@ export default function SitioWebComercialPymesPage() {
       </section>
 
       {/* Preguntas frecuentes */}
-      <section className="r56-section r56-faq py-24 px-4 bg-slate-50">
-        <div className="max-w-4xl mx-auto">
-          <div>
-            <h2 className="text-3xl font-display text-rauvia-navy mb-12 flex items-center gap-3">
-              <HelpCircle aria-hidden="true" className="w-8 h-8 text-rauvia-accent" />
-              Preguntas Frecuentes
-            </h2>
+      <section className="r56-section r56-faq py-24 px-4 bg-white">
+        <div className="max-w-6xl mx-auto rv-faq-wrap">
+          <div className="rv-faq-side">
+            <span className="rv-s-eyebrow rv-left">Preguntas frecuentes</span>
+            <h2 className="rv-s-title rv-left">Respuestas rápidas</h2>
+            <p className="rv-faq-note">¿Tienes otra duda? Cuéntanos tu caso y te respondemos sin compromiso.</p>
+            <WhatsAppCTA href={waFaqLink} className="wn-faq-cta">
+              <span>Preguntar por WhatsApp</span><ArrowRight aria-hidden="true" className="w-4 h-4" />
+            </WhatsAppCTA>
           </div>
-          
-          <div className="space-y-6">
-            {[
-              {
-                q: "¿Cuánto cuesta una página web para mi negocio?",
-                a: "Desde $6,900 MXN + IVA por una página. Lo adicional se cotiza aparte, después de revisar el alcance."
-              },
-              {
-                q: "¿Cuántas páginas incluye?",
-                a: "Una, con varias secciones que se recorren de arriba abajo. Si necesitas más, se cotizan aparte."
-              },
-              {
-                q: "¿RAUVIA hace páginas web?",
-                a: "Sí. Diseñamos páginas web para negocios y empresas, pensadas para explicar mejor tu oferta, ordenar tus servicios y facilitar que te contacten."
-              },
-              {
-                q: "¿Esto es lo mismo que una landing page?",
-                a: "Puede parecerse, pero no siempre es lo mismo. Una landing normalmente se enfoca en una campaña o una oferta puntual. Un sitio web comercial funciona como la base de presentación de tu empresa."
-              },
-              {
-                q: "¿Necesito tener todo claro antes de empezar?",
-                a: "No necesariamente. Parte del trabajo consiste en ayudarte a ordenar lo que vendes, cómo lo explicas y qué debe entender el cliente antes de contactarte."
-              },
-              {
-                q: "¿Esto sirve si vendo por WhatsApp?",
-                a: "Sí. Uno de los objetivos es que WhatsApp no tenga que cargar con toda la explicación. El sitio debe preparar mejor al cliente antes de iniciar la conversación."
-              },
-              {
-                q: "¿Sirve si vendo a otras empresas?",
-                a: "Sí. Es especialmente útil para empresas que venden servicios, soluciones técnicas, proyectos, infraestructura, consultoría o productos que requieren explicación."
-              },
-              {
-                q: "¿Incluye SEO?",
-                a: "Incluye una base SEO y GEO: estructura clara, títulos, contenido por intención, preguntas frecuentes y enlaces internos. Si después se quiere crecer en posicionamiento, se pueden crear páginas adicionales por intención de búsqueda. No garantiza posiciones."
-              },
-              {
-                q: "¿Qué pasa si mi empresa todavía no tiene una oferta bien ordenada?",
-                a: "Entonces puede ser buen momento para empezar. Si hay valor real, experiencia o capacidad, RAUVIA puede ayudarte a convertir eso en una presentación comercial más clara."
-              }
-            ].map((faq, idx) => (
-              <div key={idx}>
-                <details className="r56-faq-item">
-                  <summary>{faq.q}<span aria-hidden="true">+</span></summary>
-                  <p className="text-slate-600 leading-relaxed">{faq.a}</p>
-                </details>
-              </div>
+          <div className="rv-faq-list">
+            {faqs.map((faq, i) => (
+              <details key={faq.q} className="rv-faq">
+                <summary>
+                  <span className="rv-faq-n" aria-hidden="true">0{i + 1}</span>
+                  <span className="rv-faq-q">{faq.q}</span>
+                  <span className="rv-faq-chev" aria-hidden="true"><ChevronDown className="w-4 h-4" /></span>
+                </summary>
+                <div className="rv-faq-a">{faq.a}</div>
+              </details>
             ))}
           </div>
         </div>
