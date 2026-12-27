@@ -515,3 +515,8 @@ Semánticos: 1 · Contenido: 1
 Motivo: bloque «Un ejemplo real: Consultorio Médico Galenus» agregado después de la primera pantalla (aprobado). Head y H1 no cambian. Solo se actualiza la entrada rau004 de esa ruta.
 Semánticos: 0 · Contenido: 1
 - rau004-main-baseline.json /pagina-web-para-medicos contenido
+
+## 2026-12-27 (2) · /soluciones/
+Motivo: el enlace de la tarjeta «Páginas para médicos» hacia /pagina-web-para-medicos/ ahora dice «Diseño de páginas web para médicos» (aprobado). Solo la entrada rau004 de esa ruta.
+Semánticos: 0 · Contenido: 1
+- rau004-main-baseline.json /soluciones contenido
