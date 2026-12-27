@@ -41,9 +41,6 @@
 .rv-home-doors .rv-hero-primary svg { transition: transform .35s var(--he-ease, ease); }
 .rv-home-doors .rv-hero-primary:hover svg { transform: translateX(5px); }
 .rv-home-doors .rv-hero-primary:focus-visible { outline: 3px solid #FFD766; outline-offset: 3px; }
-.rv-home-doors .rv-door-textlink { align-self: center; margin-top: -.25rem; font-size: .9375rem; line-height: 1.4; color: #b9c9db; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(185, 201, 219, .45); }
-.rv-home-doors .rv-door-textlink:hover { color: #FFD766; text-decoration-color: #FFD766; }
-.rv-home-doors .rv-door-textlink:focus-visible { outline: 3px solid #FFD766; outline-offset: 3px; border-radius: 2px; }
 
 /* ---------- Explora nuestro conocimiento ---------- */
 .rv-home-knowledge .rv-hero-knowledge {
