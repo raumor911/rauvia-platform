@@ -119,6 +119,14 @@ export default function PaginaWebMedicosPage() {
       </div>
       <div className="med-container hub-signals" aria-label="Elementos de una presencia médica">Especialidad <span>·</span> Ubicación <span>·</span> Perfil profesional <span>·</span> Contacto <span>·</span> Agenda</div>
     </section>
+    <section className="med-section hub-example" aria-labelledby="hub-example-title"><div className="med-container hub-example-grid">
+      <div className="hub-example-copy">
+        <h2 id="hub-example-title">Un ejemplo real: Consultorio Médico Galenus</h2>
+        <p>Galenus atiende en Cumbria, Cuautitlán Izcalli. Creamos su página para que sus pacientes conozcan sus especialidades, sepan dónde y cuándo atiende, y puedan agendar por WhatsApp o llamada.</p>
+        <a className="med-text-link" href="https://galenusconsultorio.rauviaweb.mx/" target="_blank" rel="noopener" aria-label="Ver la página de Galenus (abre en otra pestaña)">Ver la página de Galenus <ArrowRight size={16} aria-hidden="true" /></a>
+      </div>
+      <img className="hub-example-img" src="/images/pagina-web-medicos/galenus-movil.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Página web del Consultorio Médico Galenus en teléfono" />
+    </div></section>
     <section className="med-container hub-intro" aria-label="Necesidad y contexto de la práctica"><h2 className="hub-intro-title">Tu información profesional puede aparecer en varios lugares</h2><p>Tu perfil de Google, un directorio, la página de un hospital y tus redes pueden mostrar distintas partes de tu práctica. Una <strong>página web para médicos</strong> propia permite reunir la información profesional que tú validas y enlazarla con las formas de contacto que utilizas.</p><p>Tener una ficha en Google o aparecer en un hospital no significa que necesites otra página. La pregunta es si hoy puedes presentar tu práctica con claridad y dirigir a quien te busca al siguiente paso que corresponde.</p></section>
     <section className="med-section med-container">
       <Heading label="01 / Antes del primer contacto" title="Una página médica puede responder las dudas básicas antes del primer contacto" text="Quien llega a tu página necesita encontrar información práctica y profesional sin tener que reconstruirla entre varias fuentes." />

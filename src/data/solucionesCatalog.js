@@ -107,7 +107,7 @@ export const soluciones = [
     excludes: 'La página gratuita no incluye dominio propio, diseño a medida, blog ni agenda; no garantiza posiciones.',
     url: `${BASE}/pagina-web-para-medicos/`,
     path: '/pagina-web-para-medicos/',
-    linkLabel: 'Ver alcance y precio de las páginas para médicos',
+    linkLabel: 'Diseño de páginas web para médicos',
     // Única entrada gratuita publicada; no se extiende a otros públicos (S-02).
     extraLink: {label: 'Ver la página gratuita para médicos', url: `${BASE}/pagina-web-gratis-para-medicos/`, path: '/pagina-web-gratis-para-medicos/'},
     priceSource: ['presencia-medica-rauvia', 'web-medica-personalizada', 'frente-comercial-medico'],
