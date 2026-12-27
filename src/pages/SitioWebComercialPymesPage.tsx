@@ -223,7 +223,7 @@ export default function SitioWebComercialPymesPage() {
                 <div className="bg-white p-12 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center h-full wn-explain-card">
                   <Search aria-hidden="true" className="w-16 h-16 text-rauvia-accent mb-6 opacity-80 wn-explain-icon" />
                   <p className="text-3xl font-display text-rauvia-navy leading-tight">
-                    "No es falta de interés. Es falta de claridad."
+                    "No es falta de interés. <span className="wn-explain-key">Es falta de claridad."</span>
                   </p>
                 </div>
               </div>
