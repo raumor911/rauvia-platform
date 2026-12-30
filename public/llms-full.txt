@@ -27,7 +27,7 @@ Canonical domain:
 https://rauvia.com.mx/
 
 Associated domain:
-rauvia.tech (dominio asociado; presencia no verificada)
+rauvia.tech (dominio de RAUVIA para tecnología; el sitio oficial es rauvia.com.mx)
 
 Relationship:
 rauvia.com.mx and rauvia.tech belong to RAUVIA.
@@ -59,7 +59,7 @@ Primary domain:
 https://rauvia.com.mx/
 
 Technology and deployment:
-rauvia.tech (dominio asociado; presencia no verificada)
+rauvia.tech (dominio de RAUVIA para tecnología; el sitio oficial es rauvia.com.mx)
 
 Official social properties:
 Facebook: https://www.facebook.com/rauviaconsulting/
